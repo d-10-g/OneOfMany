@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "high-seas-bbnj-planetary-commons",
+    "pillarId": "social-norms",
+    "folderRel": "carbon/04-social-norms/high-seas-bbnj-planetary-commons",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": true,
+    "isDeepLab": false,
+    "isConventionBreaker": true,
+    "title": "Governing Two-Thirds of Planet Earth: The 2026 High Seas Treaty (BBNJ) & Debt-for-Nature Swaps",
+    "tagline": "On January 17, 2026, the UN High Seas Treaty entered legally binding force across 66% of Earth's oceans—pairing High Seas Marine Protected Areas, mandatory deep-sea EIAs, and fair marine genetic sharing with blue/green debt-for-nature swaps.",
+    "cynicBelief": "International treaties are toothless paper tigers—two-thirds of the ocean beyond national waters will stay a lawless Wild West of overfishing and biopiracy while indebted coastal nations are forced to liquidate their reefs and rainforests.",
+    "breakthroughCounter": "On January 17, 2026, after crossing 60 state ratifications, the UN High Seas Treaty (BBNJ) officially entered into binding international force—creating enforceable legal machinery for High Seas Marine Protected Areas, mandatory environmental impact assessments, and equitable marine genetic benefit-sharing ahead of COP1 in early 2027, reinforced by sovereign debt-for-nature blue/green swaps and Judge Navi Pillay's 2026 Nobel Peace Prize legacy.",
+    "socialNormShift": "Replacing the 'tragedy of the commons' myth with polycentric planetary stewardship where port-state market bans, satellite radar, and refinanced sovereign debt turn conservation into local fisher and island prosperity.",
+    "humanStory": {
+      "protagonist": "Captain Mateus Ribeiro (39, Pelagic Steward) & Dr. Amara Okafor (32, Marine Genomicist)",
+      "location": "Sargasso Sea High Seas Sanctuary & Bridgetown Blue Bond Desk",
+      "snippet": "Scanning the UN BBNJ Clearing-House aboard their hybrid research vessel, Mateus tracks satellite-enforced sanctuary boundaries while Amara tags a deep-sea enzyme sequence so biotech royalties flow equitably back into tropical reef guardians funded by refinanced blue bonds."
+    },
+    "quote": {
+      "text": "Peace and planetary survival depend on replacing the rule of force with the force of law—institutions that hold the powerful accountable even beyond national borders.",
+      "author": "2026 Nobel Peace Prize Jurisprudence Tradition",
+      "role": "Honoring Judge Navi Pillay's Lifelong Defense of International Law & UN Multilateral Treaties",
+      "url": "https://www.nobelprize.org/"
+    },
+    "companiesAndLabs": [
+      "United Nations Division for Ocean Affairs and the Law of the Sea (BBNJ Secretariat)",
+      "High Seas Alliance",
+      "World Resources Institute (WRI) Ocean & Finance Program",
+      "Nobel Peace Prize Laureate Navi Pillay International Law Legacy"
+    ],
+    "companyLinks": [
+      {
+        "name": "United Nations Division for Ocean Affairs and the Law of the Sea (BBNJ Secretariat)",
+        "url": "https://www.un.org/bbnjagreement/"
+      },
+      {
+        "name": "High Seas Alliance",
+        "url": "https://www.highseasalliance.org/"
+      },
+      {
+        "name": "World Resources Institute (WRI) Ocean & Finance Program",
+        "url": "https://www.wri.org/"
+      },
+      {
+        "name": "Nobel Peace Prize Laureate Navi Pillay International Law Legacy",
+        "url": "https://www.nobelprize.org/"
+      }
+    ],
+    "globalPrecedents": [
+      "UN BBNJ High Seas Treaty Entry Into Binding Force (January 17, 2026)",
+      "60+ State Ratifications & 2026 Preparatory Road to COP1 (Early 2027)",
+      "Belize, Barbados, Galápagos & Gabon Sovereign Blue/Green Debt-for-Nature Swaps",
+      "2026 Nobel Peace Prize Awarded to Navi Pillay for International Rule of Law"
+    ],
+    "precedentLinks": [
+      {
+        "name": "UN BBNJ High Seas Treaty Entry Into Binding Force (January 17, 2026)",
+        "url": "https://www.un.org/bbnjagreement/"
+      },
+      {
+        "name": "60+ State Ratifications & 2026 Preparatory Road to COP1 (Early 2027)",
+        "url": "https://www.highseasalliance.org/"
+      },
+      {
+        "name": "Belize, Barbados, Galápagos & Gabon Sovereign Blue/Green Debt-for-Nature Swaps",
+        "url": "https://www.wri.org/"
+      },
+      {
+        "name": "2026 Nobel Peace Prize Awarded to Navi Pillay for International Rule of Law",
+        "url": "https://www.nobelprize.org/"
+      }
+    ],
+    "synergyLinks": [
+      "assisted-coral-cryobanks",
+      "earth-digital-twin-canopy",
+      "sovereign-debt-jubilee",
+      "sortition-citizens-assemblies"
+    ],
+    "infographic": {
+      "headlineMetric": "66% of Global Oceans",
+      "headlineLabel": "High Seas Treaty in Force Jan 17, 2026",
+      "unit": "Share of Global Ocean Under Binding Biodiversity Governance (%)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2022,
+          "label": "Pre-BBNJ Era: Only National EEZs Governed (~34% of Ocean)",
+          "value": 34,
+          "display": "34% governed"
+        },
+        {
+          "year": 2025,
+          "label": "Sept 19, 2025: BBNJ Crosses 60 Ratifications Milestone",
+          "value": 60,
+          "display": "60+ states"
+        },
+        {
+          "year": 2026,
+          "label": "Jan 17, 2026: BBNJ Enters Binding Force Across High Seas",
+          "value": 100,
+          "display": "100% ocean covered"
+        },
+        {
+          "year": 2030,
+          "label": "COP1+ High Seas MPAs & Blue Debt Swaps Target 30x30",
+          "value": 100,
+          "display": "30% strict MPAs"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Entry Into Force",
+          "value": "Jan 17, 2026",
+          "detail": "120 days after Morocco & Sierra Leone delivered 60th+ ratifications"
+        },
+        {
+          "label": "High Seas Scope",
+          "value": "66% of Ocean",
+          "detail": "Nearly half of Planet Earth's total surface area now under binding law"
+        },
+        {
+          "label": "Core Legal Tools",
+          "value": "MPAs + EIAs",
+          "detail": "High Seas Marine Protected Areas, deep-sea EIAs & MGR sharing"
+        },
+        {
+          "label": "COP1 Launch Window",
+          "value": "Early 2027",
+          "detail": "Ratifying states operationalized registries & MPA dossiers across 2026"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bipartisan-abundance-grid-permitting-pacts",
+    "pillarId": "social-norms",
+    "folderRel": "carbon/04-social-norms/bipartisan-abundance-grid-permitting-pacts",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": true,
+    "isDeepLab": false,
+    "isConventionBreaker": true,
+    "title": "Breaking Political Gridlock: 2026 Bipartisan Permitting, Ratepayer Shields & Clean-Grid Trifectas",
+    "tagline": "Combining the late-2026 BAAJA federal permitting overhaul with 100% large-load self-pay ratepayer firewalls, MI/MN/NV Virtual Power Plants, NY EmPower+ heat relief, adaptive-reuse housing, and hospital price transparency.",
+    "cynicBelief": "Partisan gridlock is permanent—clean transmission, affordable housing, and healthcare prices will stay paralyzed forever while hyperscale AI data centers hike ordinary families' electric bills.",
+    "breakthroughCounter": "Late 2026 proved cross-aisle abundance works when speed is paired with household protection: BAAJA (signed Dec 2026) streamlined clean-grid, geothermal, and storage permitting alongside state ratepayer firewalls forcing hyperscale data centers to pay 100% of their own grid upgrades; Michigan, Minnesota, and Nevada scaled Virtual Power Plants; NY expanded EmPower+ heating relief; and bipartisan reforms unlocked brownfield housing and hospital price transparency.",
+    "socialNormShift": "Moving from zero-sum obstruction to 'conditional yes with ironclad household shields'—proving rural co-ops, unions, clean-tech builders, and ratepayers unite once big loads pay their own freight.",
+    "humanStory": {
+      "protagonist": "Rosa Delgado (54, Retired Autoworker) & Devon Brooks (31, IBEW Lineworker)",
+      "location": "Lansing, Michigan & Buffalo, New York",
+      "snippet": "Instead of seeing her electric bill jump when a 250 MW AI campus plugged in nearby, Rosa's monthly bill fell $24 thanks to a 100% large-load self-pay firewall and neighborhood VPP credits—while a vacant strip mall two blocks away turned into 180 timber apartments in 45 days."
+    },
+    "quote": {
+      "text": "Abundance politics succeeds the moment voters see a binding guarantee: faster permitting builds clean energy and homes at speed, while ironclad ratepayer shields ensure mega-loads and monopolies never pass their costs onto families.",
+      "author": "Bipartisan Grid & Affordability Coalition Synthesis",
+      "role": "Reflecting WRI, Ceres & Pew Clean-Energy Permitting Analysis (2026)",
+      "url": "https://www.wri.org/"
+    },
+    "companiesAndLabs": [
+      "World Resources Institute (WRI) Clean Energy Permitting Initiative",
+      "Ceres Clean Grid & Ratepayer Protection Coalition",
+      "Canary Media State Clean-Energy & VPP Policy Desk",
+      "The Pew Charitable Trusts State Housing & Fiscal Research"
+    ],
+    "companyLinks": [
+      {
+        "name": "World Resources Institute (WRI) Clean Energy Permitting Initiative",
+        "url": "https://www.wri.org/"
+      },
+      {
+        "name": "Ceres Clean Grid & Ratepayer Protection Coalition",
+        "url": "https://www.ceres.org/"
+      },
+      {
+        "name": "Canary Media State Clean-Energy & VPP Policy Desk",
+        "url": "https://www.canarymedia.com/"
+      },
+      {
+        "name": "The Pew Charitable Trusts State Housing & Fiscal Research",
+        "url": "https://www.pewtrusts.org/"
+      }
+    ],
+    "globalPrecedents": [
+      "Bipartisan American Affordability and Jobs Act (BAAJA, Signed December 2026)",
+      "State Large-Load Self-Pay Ratepayer Firewalls & Behind-the-Meter Storage Rules",
+      "Michigan, Minnesota & Nevada Clean-Grid VPP Expansions + NY EmPower+ (Dec 2026)",
+      "Bipartisan Brownfield Adaptive-Reuse Housing & Hospital Price-Transparency Enforcement"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Bipartisan American Affordability and Jobs Act (BAAJA, Signed December 2026)",
+        "url": "https://www.wri.org/"
+      },
+      {
+        "name": "State Large-Load Self-Pay Ratepayer Firewalls & Behind-the-Meter Storage Rules",
+        "url": "https://www.ceres.org/"
+      },
+      {
+        "name": "Michigan, Minnesota & Nevada Clean-Grid VPP Expansions + NY EmPower+ (Dec 2026)",
+        "url": "https://www.canarymedia.com/"
+      },
+      {
+        "name": "Bipartisan Brownfield Adaptive-Reuse Housing & Hospital Price-Transparency Enforcement",
+        "url": "https://www.pewtrusts.org/"
+      }
+    ],
+    "synergyLinks": [
+      "symbiotic-civic-data-centers",
+      "bipartisan-yimby-parking-liberation",
+      "planetary-civic-infrastructure-pact",
+      "bridging-consensus-trust"
+    ],
+    "infographic": {
+      "headlineMetric": "100% Large-Load Self-Pay",
+      "headlineLabel": "BAAJA 2026 Permitting + Ratepayer Firewall",
+      "unit": "Average Clean-Grid & Housing Permitting Timeline (Months)",
+      "lowerIsBetter": true,
+      "trajectory": [
+        {
+          "year": 2022,
+          "label": "Pre-Reform Federal Transmission & Housing Litigation Queues",
+          "value": 84,
+          "display": "~7 years"
+        },
+        {
+          "year": 2025,
+          "label": "State VPP Pilots & Early Large-Load Tariff Protections",
+          "value": 42,
+          "display": "~3.5 years"
+        },
+        {
+          "year": 2026,
+          "label": "Dec 2026 BAAJA Shot-Clocks + State Ratepayer Shields",
+          "value": 18,
+          "display": "12–24 months"
+        },
+        {
+          "year": 2030,
+          "label": "Pre-Certified Clean Corridors & By-Right Adaptive Reuse",
+          "value": 6,
+          "display": "<6 months"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Federal Permit Reform",
+          "value": "BAAJA (Dec 2026)",
+          "detail": "Statutory shot-clocks for clean transmission, geothermal & storage"
+        },
+        {
+          "label": "Ratepayer Shield",
+          "value": "100% Self-Pay",
+          "detail": "Hyperscale AI & mega-loads fund their own substation upgrades"
+        },
+        {
+          "label": "Winter Heat & VPPs",
+          "value": "MI / MN / NV / NY",
+          "detail": "State VPPs shave peak demand; Dec 2026 EmPower+ funds heat pumps"
+        },
+        {
+          "label": "Medical & Housing Relief",
+          "value": "Upfront Prices",
+          "detail": "Brownfield adaptive-reuse apartments + strict surprise-billing bans"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "global-dpi-public-ai-commons",
+    "pillarId": "social-norms",
+    "folderRel": "carbon/04-social-norms/global-dpi-public-ai-commons",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": false,
+    "isDeepLab": false,
+    "isConventionBreaker": true,
+    "title": "Digital Public Infrastructure & Open Sovereign AI: Leapfrogging Legacy Institutions Worldwide",
+    "tagline": "Uniting verifiable digital ID, $0 instant payment rails (India's UPI, Brazil's Pix), consent-based data layers (Estonia X-Road, India DEPA), and open-weights multilingual AI to connect billions without predatory middlemen.",
+    "cynicBelief": "Developing nations are locked decades behind—without legacy credit-card networks, dense bank branches, and costly enterprise software, billions of citizens will stay trapped in cash friction and bureaucratic exclusion.",
+    "breakthroughCounter": "Just as mobile phones skipped copper landlines, open Digital Public Infrastructure (DPI) paired with open-weights multilingual AI lets nations skip tollbooth middlemen completely—connecting billions at $0 transaction fees while powering Pay-As-You-Go solar micro-utilities, rural voice telemedicine, and zero-leak direct citizen benefits.",
+    "socialNormShift": "Treating digital identity, instant payments, consent-based data pipes, and local-language AI as open public roads rather than toll-extracting corporate or bureaucratic monopolies.",
+    "humanStory": {
+      "protagonist": "Grace Wanjiku (36, Dairy Co-Op Founder) & Thiago Oliveira (29, Textile Maker)",
+      "location": "Nakuru, Kenya & Recife, Brazil",
+      "snippet": "Grace settles milk sales in 2 seconds with $0 fees, turns her consent-shared cashflow into a $0-down Pay-As-You-Go solar chiller, and speaks in Kikuyu to an open public health AI when her son has a fever—while Thiago receives flood relief into his Pix wallet in 40 seconds."
+    },
+    "quote": {
+      "text": "Digital Public Infrastructure is the roads, bridges, and water pipes of the twenty-first century—when built on open standards and strong privacy safeguards, it turns inclusion from a charity wish into default infrastructure.",
+      "author": "United Nations Development Programme (UNDP)",
+      "role": "Global DPI Safeguards & Open Public AI Commons Framework (2026)",
+      "url": "https://www.undp.org/"
+    },
+    "companiesAndLabs": [
+      "United Nations Development Programme (UNDP) Digital Public Infrastructure Hub",
+      "e-Estonia (X-Road Interoperability Architecture)",
+      "National Payments Corporation of India (NPCI — UPI & DEPA)",
+      "Banco Central do Brasil (BCB — Pix Instant Payment Rail)"
+    ],
+    "companyLinks": [
+      {
+        "name": "United Nations Development Programme (UNDP) Digital Public Infrastructure Hub",
+        "url": "https://www.undp.org/"
+      },
+      {
+        "name": "e-Estonia (X-Road Interoperable Data Exchange Architecture)",
+        "url": "https://e-estonia.com/"
+      },
+      {
+        "name": "National Payments Corporation of India (NPCI — UPI & DEPA)",
+        "url": "https://www.npci.org.in/"
+      },
+      {
+        "name": "Banco Central do Brasil (BCB — Pix Instant Payment Rail)",
+        "url": "https://www.bcb.gov.br/"
+      }
+    ],
+    "globalPrecedents": [
+      "India UPI & DEPA Consent Architecture Serving Hundreds of Millions at $0 Retail Fee",
+      "Brazil Pix Instant Public Payment Rail Transforming Informal Commerce",
+      "Estonia X-Road Once-Only Consent-First Digital Governance Stack",
+      "UNDP Universal DPI Safeguards & Open-Weights Multilingual Public AI Deployments (2026)"
+    ],
+    "precedentLinks": [
+      {
+        "name": "India UPI & DEPA Consent Architecture Serving Hundreds of Millions at $0 Retail Fee",
+        "url": "https://www.npci.org.in/"
+      },
+      {
+        "name": "Brazil Pix Instant Public Payment Rail Transforming Informal Commerce",
+        "url": "https://www.bcb.gov.br/"
+      },
+      {
+        "name": "Estonia X-Road Once-Only Consent-First Digital Governance Stack",
+        "url": "https://e-estonia.com/"
+      },
+      {
+        "name": "UNDP Universal DPI Safeguards & Open-Weights Multilingual Public AI Deployments (2026)",
+        "url": "https://www.undp.org/"
+      }
+    ],
+    "synergyLinks": [
+      "public-digital-payment-rails",
+      "forty-eight-hour-governance",
+      "global-south-solar-leapfrog",
+      "open-science-diamond-publishing"
+    ],
+    "infographic": {
+      "headlineMetric": "Billions Connected @ $0",
+      "headlineLabel": "Open DPI Stacks + Public AI Commons",
+      "unit": "Small-Merchant Instant Settlement Toll (%)",
+      "lowerIsBetter": true,
+      "trajectory": [
+        {
+          "year": 2015,
+          "label": "Legacy Card Networks & Cash Friction Across Emerging Markets",
+          "value": 3.5,
+          "display": "2.5%–4% toll"
+        },
+        {
+          "year": 2021,
+          "label": "UPI & Pix Scale Instant Public Zero-Fee Settlement",
+          "value": 0.2,
+          "display": "~$0 retail"
+        },
+        {
+          "year": 2026,
+          "label": "Open DPI + Multilingual Open-Weights Public AI Commons",
+          "value": 0.0,
+          "display": "$0 public rail"
+        },
+        {
+          "year": 2030,
+          "label": "Cross-Border Interoperable DPI + Universal PAYG Solar Credit",
+          "value": 0.0,
+          "display": "$0 global commons"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Payment Settlement",
+          "value": "<2 Sec / $0",
+          "detail": "Public instant rails (UPI/Pix) eliminate 3% merchant card tolls"
+        },
+        {
+          "label": "Consent Data Pipes",
+          "value": "X-Road / DEPA",
+          "detail": "Citizens unlock solar & clinic credit without surrendering privacy"
+        },
+        {
+          "label": "Sovereign Public AI",
+          "value": "100+ Tongues",
+          "detail": "Open-weights voice AI delivers rural triage & agronomy locally"
+        },
+        {
+          "label": "Clean-Energy Access",
+          "value": "PAYG Solar",
+          "detail": "DPI cashflow logs finance $0-down village chillers & microgrids"
+        }
+      ]
+    }
+  }
+]

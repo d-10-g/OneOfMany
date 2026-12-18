@@ -1,0 +1,138 @@
+[
+  {
+    "slug": "artemis-ii-roman-deep-space-dawn",
+    "pillarId": "space-frontier",
+    "folderRel": "carbon/05-space-frontier/artemis-ii-roman-deep-space-dawn",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": false,
+    "isDeepLab": false,
+    "isConventionBreaker": false,
+    "title": "Return to the Moon & 99.9999% Starlight Suppression: Artemis II & the Roman Space Telescope (2026)",
+    "tagline": "Celebrating 2026's twin cosmic leaps: Artemis II flying 4 astronauts >252,000 miles around the Moon after 54 years, and the Roman Space Telescope reaching L2 with 10M-star mosaics and >99.9999% coronagraph starlight suppression.",
+    "cynicBelief": "Human deep-space exploration ended in 1972 and stalled forever in delays, while blocking blinding starlight to directly image faint exoplanets next to nearby stars is an impossible optical fantasy.",
+    "breakthroughCounter": "Between April and December 2026, Artemis II sent Reid Wiseman, Victor Glover, Christina Koch, and Jeremy Hansen >252,000 miles around the Moon (with lunar science lead Kelsey Young named to Nature's 10), while the Nancy Grace Roman Space Telescope launched Aug 30 on Falcon Heavy, reached L2 in December, released 10-million-star LMC & Orion mosaics, and cut >99.9999% of Beta Carinae's starlight—alongside Starship upper-stage chopstick catches and Blue Moon lunar contracts.",
+    "socialNormShift": "Transforming deep space from rare Cold War prestige races into an open-archive, internationally partnered, reusable cislunar and exoplanet-discovery commons.",
+    "humanStory": {
+      "protagonist": "Maya Chen (16, High-School Astrophysics Intern) & Dr. Tariq Al-Mansoor (41, Roman Pipeline Engineer)",
+      "location": "Greenbelt, Maryland & Houston Mission Science Room",
+      "snippet": "Four years after watching Artemis II break Apollo 13's distance record and seeing Roman extinguish 99.9999% of Beta Carinae's glare, Maya explores open 10-million-star L2 mosaics beside live Blue Moon and Starship lunar-cargo telemetry."
+    },
+    "quote": {
+      "text": "Artemis II proved humanity belongs back in deep space, while Roman's coronagraph and wide-field eyes showed we can erase a star's blinding glare to reveal the faint planetary systems hiding right beside it.",
+      "author": "NASA Deep-Space & Astrophysics Milestones",
+      "role": "Artemis II Crewed Lunar Flyby & Nancy Grace Roman Space Telescope Commissioning (2026)",
+      "url": "https://www.nasa.gov/"
+    },
+    "companiesAndLabs": [
+      "NASA Artemis Program (Artemis II Crew & Lunar Science Operations)",
+      "NASA Goddard Space Flight Center (Nancy Grace Roman Space Telescope)",
+      "SpaceX (Falcon Heavy Launch & Starship Upper-Stage Chopstick Catch)",
+      "Blue Origin (New Glenn Heavy Lift & Blue Moon Lunar Infrastructure)"
+    ],
+    "companyLinks": [
+      {
+        "name": "NASA Artemis Program (Artemis II Crew & Lunar Science Operations)",
+        "url": "https://www.nasa.gov/"
+      },
+      {
+        "name": "NASA Goddard Space Flight Center (Nancy Grace Roman Space Telescope)",
+        "url": "https://roman.gsfc.nasa.gov/"
+      },
+      {
+        "name": "SpaceX (Falcon Heavy Launch & Starship Upper-Stage Chopstick Catch)",
+        "url": "https://www.spacex.com/"
+      },
+      {
+        "name": "Blue Origin (New Glenn Heavy Lift & Blue Moon Lunar Infrastructure)",
+        "url": "https://www.blueorigin.com/"
+      }
+    ],
+    "globalPrecedents": [
+      "Artemis II Crewed Lunar Flyby (>252,000 Miles From Earth, April 1–10, 2026)",
+      "Nancy Grace Roman Space Telescope Launch (Aug 30, 2026) & L2 Arrival (Dec 2026)",
+      "Roman Coronagraph >99.9999% Starlight Suppression on Beta Carinae + 10M-Star LMC Mosaic",
+      "SpaceX 2026 Starship Upper-Stage Chopstick Catch & Blue Origin Blue Moon Contracts"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Artemis II Crewed Lunar Flyby (>252,000 Miles From Earth, April 1–10, 2026)",
+        "url": "https://www.nasa.gov/"
+      },
+      {
+        "name": "Nancy Grace Roman Space Telescope Launch (Aug 30, 2026) & L2 Arrival (Dec 2026)",
+        "url": "https://roman.gsfc.nasa.gov/"
+      },
+      {
+        "name": "Roman Coronagraph >99.9999% Starlight Suppression on Beta Carinae + 10M-Star LMC Mosaic",
+        "url": "https://roman.gsfc.nasa.gov/"
+      },
+      {
+        "name": "SpaceX 2026 Starship Upper-Stage Chopstick Catch & Blue Origin Blue Moon Contracts",
+        "url": "https://www.spacex.com/"
+      }
+    ],
+    "synergyLinks": [
+      "reusable-starship-heavy-lift",
+      "lunar-south-pole",
+      "rubin-citizen-sky-patrol",
+      "desi-dynamical-dark-energy"
+    ],
+    "infographic": {
+      "headlineMetric": "252,000+ Miles • 99.9999%",
+      "headlineLabel": "Artemis II Lunar Loop & Roman L2 Coronagraph",
+      "unit": "Maximum Human Distance From Earth (Thousands of Miles)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 1970,
+          "label": "Apollo 13 Prior Human Distance Record (248,655 mi)",
+          "value": 248.7,
+          "display": "248,655 mi"
+        },
+        {
+          "year": 2024,
+          "label": "52 Years of Human Crews Confined to Low Earth Orbit",
+          "value": 0.25,
+          "display": "250 mi LEO"
+        },
+        {
+          "year": 2026,
+          "label": "Apr 6, 2026 Artemis II Lunar Loop + Dec Roman L2 Coronagraph",
+          "value": 252.7,
+          "display": ">252,000 mi"
+        },
+        {
+          "year": 2030,
+          "label": "Sustained Artemis Surface Ops + Starship/Blue Moon Logistics",
+          "value": 252.7,
+          "display": "Cislunar routine"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Artemis II Record",
+          "value": ">252,000 Mi",
+          "detail": "First crewed lunar voyage in 54 yrs (Apr 1–10, 2026; 4 astronauts)"
+        },
+        {
+          "label": "Roman Coronagraph",
+          "value": "99.9999%",
+          "detail": "Starlight suppressed on Beta Carinae at L2 in Dec 2026"
+        },
+        {
+          "label": "Wide-Field Mosaics",
+          "value": "10M Stars",
+          "detail": "LMC & Orion Nebula commissioning images at 100× Hubble FOV"
+        },
+        {
+          "label": "Reusable Heavy Lift",
+          "value": "Catch + Moon",
+          "detail": "Starship upper-stage chopstick catch + Blue Moon lunar landers"
+        }
+      ]
+    }
+  }
+]

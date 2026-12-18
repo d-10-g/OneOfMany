@@ -21,12 +21,16 @@
 
   const state = {
     pillarFilter: "all",
-    lensFilter: "all", // 'all' | 'conventions' | 'abundance' | 'new' | 'urgent' | 'deeplab'
-    hopeLens: "intertwined", // 'intertwined' | 'conventions' | 'abundance'
+    lensFilter: "all", // 'all' | 'dec2026' | 'conventions' | 'abundance' | 'new' | 'urgent' | 'deeplab'
+    hopeLens: "intertwined", // 'intertwined' | 'dec2026' | 'conventions' | 'abundance'
     searchQuery: "",
     activeItemId: null,
+    currentHopeItemId: null,
     docMode: "report", // 'report' | 'storyboard' | 'infographic' | 'split'
     activeSynergyIdx: 0,
+    activeWorryId: "bills",
+    postcardTheme: "solar",
+    postcardItemId: null,
     budgetYear: 2035,
     flippedMyths: new Set([0]), // First myth pre-flipped as an inviting affordance
     sidebarOpen: false, // Default to collapsed on page load across all viewports
@@ -55,6 +59,11 @@
   const catalogSectionsEl = document.getElementById("catalog-sections");
 
   // Interactive Home Containers
+  const scrollProgressBarEl = document.getElementById("scroll-progress-bar");
+  const dispatchTrackEl = document.getElementById("dispatch-track");
+  const dispatchPauseBtn = document.getElementById("dispatch-pause-btn");
+  const worryPillsGridEl = document.getElementById("worry-pills-grid");
+  const worryResultStageEl = document.getElementById("worry-result-stage");
   const realitySurplusPanelEl = document.getElementById("reality-surplus-panel");
   const realityUnfreezePanelEl = document.getElementById("reality-unfreeze-panel");
   const mythGridEl = document.getElementById("mythbuster-grid");
@@ -68,6 +77,14 @@
   const voicesQuotesPanelEl = document.getElementById("voices-quotes-panel");
   const voicesStoriesPanelEl = document.getElementById("voices-stories-panel");
   const globalProofGridEl = document.getElementById("global-proof-grid");
+  const postcardSelectEl = document.getElementById("postcard-pathway-select");
+  const postcardQuickPicksEl = document.getElementById("postcard-quick-picks");
+  const postcardCanvasEl = document.getElementById("postcard-canvas");
+  const postcardDownloadBtn = document.getElementById("postcard-download-btn");
+  const postcardCopyCaptionBtn = document.getElementById("postcard-copy-caption-btn");
+  const postcardShareBtn = document.getElementById("postcard-share-btn");
+  const toastRegionEl = document.getElementById("toast-region");
+  const srAnnouncerEl = document.getElementById("sr-announcer");
 
   // Detail View Elements
   const backToAtlasBtn = document.getElementById("back-to-atlas");
@@ -90,6 +107,8 @@
   const tocListEl = document.getElementById("toc-list");
   const prevNextBoxEl = document.getElementById("prev-next-box");
   const backToTopBtn = document.getElementById("back-to-top-btn");
+  const detailPostcardBtn = document.getElementById("detail-postcard-btn");
+  const detailShareBtn = document.getElementById("detail-share-btn");
 
   // Dialog Elements
   const hopeDialogEl = document.getElementById("hope-modal");
@@ -97,9 +116,15 @@
   const hopeModalBodyEl = document.getElementById("hope-modal-body");
   const hopeShuffleBtn = document.getElementById("hope-shuffle-btn");
   const hopeOpenBtn = document.getElementById("hope-open-btn");
+  const hopeSaveCardBtn = document.getElementById("hope-save-card-btn");
+  const hopeShareBtn = document.getElementById("hope-share-btn");
+  const hopeInlineStatusEl = document.getElementById("hope-inline-status");
   const surpriseHopeBtn = document.getElementById("surprise-hope-btn");
   const ctaExploreBtn = document.getElementById("cta-explore-atlas");
   const ctaRandomBtn = document.getElementById("cta-random-pathway");
+  const ctaMatchWorryBtn = document.getElementById("cta-match-worry");
+  const ctaOpenStudioBtn = document.getElementById("cta-open-studio");
+  const heroDec2026KpiEl = document.getElementById("hero-dec2026-kpi");
 
   const inlineCountAllEl = document.getElementById("inline-count-all");
   if (sideCountAllEl) {
@@ -190,10 +215,25 @@
     }
   });
 
-  // ==================== 3. SCROLL-DRIVEN FALLBACK (IntersectionObserver) ====================
+  // ==================== 3. SCROLL-DRIVEN FALLBACK (IntersectionObserver & Scroll Progress) ====================
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (
+    scrollProgressBarEl &&
+    !CSS.supports("animation-timeline", "scroll()") &&
+    !prefersReducedMotion
+  ) {
+    const updateScrollBar = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      scrollProgressBarEl.style.transform = `scaleX(${pct})`;
+    };
+    window.addEventListener("scroll", updateScrollBar, { passive: true });
+    updateScrollBar();
+  }
+
   if (
     !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    !prefersReducedMotion
   ) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -213,7 +253,89 @@
     });
   }
 
-  // ==================== 4. LIGHT-DISMISS DIALOG + SAFARI FALLBACK ====================
+  // ==================== 4. LIGHT-DISMISS DIALOG + ACCESSIBLE TOASTS ====================
+  function announceText(msg) {
+    if (typeof document.ariaNotify === "function") {
+      document.ariaNotify(msg);
+    } else if (srAnnouncerEl) {
+      srAnnouncerEl.textContent = msg;
+    }
+  }
+
+  function showToast(message) {
+    // Do not display background toasts while a modal dialog is open (modern-web-guidance)
+    if (hopeDialogEl?.open) {
+      if (hopeInlineStatusEl) {
+        hopeInlineStatusEl.textContent = message;
+        hopeInlineStatusEl.hidden = false;
+      }
+      announceText(message);
+      return;
+    }
+    if (!toastRegionEl) return;
+
+    const priorFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const toast = document.createElement("div");
+    toast.className = "toast-item";
+    toast.setAttribute("popover", "manual");
+
+    const textSpan = document.createElement("span");
+    textSpan.textContent = message;
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "toast-close-btn";
+    closeBtn.setAttribute("aria-label", "Close notification");
+    closeBtn.textContent = "✕";
+
+    toast.append(textSpan, closeBtn);
+    toastRegionEl.appendChild(toast);
+
+    const dismissToast = (restoreFocus) => {
+      if (!toast.isConnected) return;
+      try {
+        if (typeof toast.hidePopover === "function") toast.hidePopover();
+      } catch (_) {}
+      toast.classList.remove(":popover-open");
+      toast.remove();
+      if (restoreFocus) {
+        const nextToastBtn = toastRegionEl.querySelector(".toast-close-btn");
+        if (nextToastBtn instanceof HTMLElement) {
+          nextToastBtn.focus();
+        } else if (priorFocus?.isConnected) {
+          priorFocus.focus();
+        }
+      }
+    };
+
+    closeBtn.addEventListener("click", () => dismissToast(true));
+
+    try {
+      if (typeof toast.showPopover === "function") {
+        toast.showPopover();
+      } else {
+        toast.classList.add(":popover-open");
+      }
+    } catch (_) {
+      toast.classList.add(":popover-open");
+    }
+
+    announceText(message);
+
+    let timer = null;
+    const scheduleAutoHide = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!toast.contains(document.activeElement)) {
+          dismissToast(false);
+        }
+      }, 4200);
+    };
+    toast.addEventListener("focusin", () => clearTimeout(timer));
+    toast.addEventListener("focusout", scheduleAutoHide);
+    scheduleAutoHide();
+  }
+
   if (hopeDialogEl && !("closedBy" in HTMLDialogElement.prototype)) {
     hopeDialogEl.addEventListener("click", (event) => {
       if (event.target !== hopeDialogEl) return;
@@ -267,8 +389,8 @@
     return `<span class="quote-author">${escapeHtml(quote?.author)}</span>`;
   }
 
-  const HOPE_DECK_STORAGE_KEY = "oom_carbon_hope_deck_v2";
-  const VALID_HOPE_LENSES = new Set(["intertwined", "conventions", "abundance"]);
+  const HOPE_DECK_STORAGE_KEY = "oom_carbon_hope_deck_v3";
+  const VALID_HOPE_LENSES = new Set(["intertwined", "dec2026", "conventions", "abundance"]);
 
   function shuffleArray(arr) {
     const copy = arr.slice();
@@ -280,6 +402,7 @@
   }
 
   function isEligibleForLens(item, lens) {
+    if (lens === "dec2026") return Boolean(item.isDec2026);
     if (item.isDeepLab) return false;
     if (lens === "conventions") return Boolean(item.isConventionBreaker);
     if (lens === "abundance") return !item.isConventionBreaker;
@@ -327,16 +450,16 @@
   const hopeDeck = (function loadHopeDeck() {
     const blank = {
       lens: "intertwined",
-      queues: { intertwined: [], conventions: [], abundance: [] },
-      lastIds: { intertwined: null, conventions: null, abundance: null },
+      queues: { intertwined: [], dec2026: [], conventions: [], abundance: [] },
+      lastIds: { intertwined: null, dec2026: null, conventions: null, abundance: null },
     };
     try {
       const raw = sessionStorage.getItem(HOPE_DECK_STORAGE_KEY);
       if (!raw) return blank;
       const parsed = JSON.parse(raw);
       const savedLens = VALID_HOPE_LENSES.has(parsed?.lens) ? parsed.lens : "intertwined";
-      const queues = { intertwined: [], conventions: [], abundance: [] };
-      const lastIds = { intertwined: null, conventions: null, abundance: null };
+      const queues = { intertwined: [], dec2026: [], conventions: [], abundance: [] };
+      const lastIds = { intertwined: null, dec2026: null, conventions: null, abundance: null };
       for (const lens of VALID_HOPE_LENSES) {
         const seen = new Set();
         const rawQ = parsed?.queues?.[lens];
@@ -408,6 +531,8 @@
     syncHopeLensButtons();
     const randomItem = drawNextBreakthroughItem();
     if (!randomItem || !hopeDialogEl) return;
+    state.currentHopeItemId = randomItem.id;
+    if (hopeInlineStatusEl) hopeInlineStatusEl.hidden = true;
     hopeModalTitleEl.textContent = `${randomItem.pillarEmoji} ${randomItem.title}`;
     hopeModalBodyEl.innerHTML = `
       <div class="hope-card-stack">
@@ -466,7 +591,217 @@
     document.getElementById("atlas-directory")?.scrollIntoView({ behavior: "smooth" });
   });
 
+  ctaMatchWorryBtn?.addEventListener("click", () => {
+    document.getElementById("worry-matcher-section")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  ctaOpenStudioBtn?.addEventListener("click", () => {
+    document.getElementById("postcard-studio-section")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  heroDec2026KpiEl?.addEventListener("click", (e) => {
+    e.preventDefault();
+    state.lensFilter = "dec2026";
+    state.pillarFilter = "all";
+    document.querySelectorAll(".pillar-chip").forEach((b) => {
+      const active = b.dataset.pillar === "all";
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll(".lens-btn").forEach((b) => {
+      const active = b.dataset.lens === "dec2026";
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+    renderSidebar();
+    renderHomeCatalog();
+    document.getElementById("atlas-directory")?.scrollIntoView({ behavior: "smooth" });
+  });
+
   // ==================== 5. INTERACTIVE MODULE DATA & RENDERERS ====================
+  const DISPATCH_ITEMS = [
+    { date: "DEC 2026", label: "Science BOTY: AI Math Blizzard & 4 Fields Medals", slug: "ai-mathematics-blizzard-2026" },
+    { date: "DEC 2026", label: "Roman Telescope Blocks 99.9999% Starlight at L2", slug: "artemis-ii-roman-deep-space-dawn" },
+    { date: "DEC 2026", label: "EPFL Cracks 44-Year Tokamak Turbulence Threshold", slug: "plasma-turbulence-zero-loss-solar" },
+    { date: "MAY 2026", label: "Daraxonrasib Doubles Pancreatic Cancer Survival (HR 0.40)", slug: "daraxonrasib-undruggable-cancer" },
+    { date: "JAN 2026", label: "UN High Seas Treaty (BBNJ) Enters Binding Force", slug: "high-seas-bbnj-planetary-commons" },
+    { date: "2026", label: "Twice-Yearly HIV Lenacapavir & R21 Malaria Scale", slug: "lenacapavir-r21-global-disease-eradication" },
+    { date: "2026", label: "Pakistan Solar Tsunami & China CO₂ Peak Pivot", slug: "global-south-solar-leapfrog" },
+    { date: "LATE 2026", label: "Bipartisan Grid Act Shields Household Electric Bills", slug: "bipartisan-abundance-grid-permitting-pacts" },
+  ];
+
+  function renderDispatchStrip() {
+    if (!dispatchTrackEl) return;
+    const renderGroup = () =>
+      DISPATCH_ITEMS.map((d) => {
+        const item = itemsBySlug.get(d.slug);
+        const href = item ? `#${item.id}?mode=report` : "#atlas-directory";
+        return `<a href="${href}" class="dispatch-pill"><span class="dispatch-pill-date">${escapeHtml(d.date)}</span><span>${escapeHtml(d.label)} →</span></a>`;
+      }).join("");
+    dispatchTrackEl.innerHTML = prefersReducedMotion ? renderGroup() : renderGroup() + renderGroup();
+  }
+
+  dispatchPauseBtn?.addEventListener("click", () => {
+    if (!dispatchTrackEl) return;
+    const isPaused = dispatchTrackEl.classList.toggle("paused");
+    dispatchPauseBtn.textContent = isPaused ? "Play" : "Pause";
+  });
+
+  const WORRY_PRESCRIPTIONS = [
+    {
+      id: "bills",
+      kicker: "COST OF LIVING & BILLS",
+      label: "💸 Rent, power & groceries feel crushing",
+      title: "Put Your Kitchen Table on the Solar & Timber Curve",
+      reassurance: "Energy, housing, and groceries aren't high because physics ran out—they're high where frozen 20th-century rules throttle supply. Here is how clean energy, by-right housing, and Global South solar curves flip scarcity into a 70% household cost drop.",
+      cards: [
+        { role: "⚡ TECH LEAPFROG", slug: "global-south-solar-leapfrog" },
+        { role: "🏛️ CIVIC PROOF", slug: "bipartisan-yimby-parking-liberation" },
+        { role: "🌈 FULL HOUSEHOLD MATH", slug: "cost-of-living-collapse" },
+      ],
+    },
+    {
+      id: "health",
+      kicker: "ILLNESS & AGING FEAR",
+      label: "🧬 Cancer, chronic illness & care costs",
+      title: "Medicine Just Crossed Into One-Dose & Oral Eras",
+      reassurance: "In 2026, once-'undruggable' KRAS pancreatic cancer saw survival double in Phase 3 trials, twice-yearly HIV prevention went global, and boss-free Dutch neighborhood nursing proved warm human care costs 40% less.",
+      cards: [
+        { role: "💊 2026 CLINICAL LEAP", slug: "daraxonrasib-undruggable-cancer" },
+        { role: "🌍 GLOBAL ERADICATION", slug: "lenacapavir-r21-global-disease-eradication" },
+        { role: "🤝 HUMANE CARE", slug: "buurtzorg-autonomous-neighborhood-care" },
+      ],
+    },
+    {
+      id: "climate",
+      kicker: "CLIMATE & ECOLOGY",
+      label: "🌊 Oceans, warming & biodiversity grief",
+      title: "Treaties Have Teeth & Renewables Just Overtook Coal",
+      reassurance: "Renewables surpassed coal globally, the UN High Seas Treaty entered binding force across two-thirds of Earth's oceans in Jan 2026, EPFL unlocked tokamak heat confinement, and precision food tech can rewild a billion hectares.",
+      cards: [
+        { role: "⚡ PHYSICS & STORAGE", slug: "plasma-turbulence-zero-loss-solar" },
+        { role: "🌊 BINDING TREATY", slug: "high-seas-bbnj-planetary-commons" },
+        { role: "🌿 REWILDING", slug: "precision-fermentation-rewilding" },
+      ],
+    },
+    {
+      id: "politics",
+      kicker: "POLITICAL GRIDLOCK",
+      label: "🗳️ Politics feels broken & polarized",
+      title: "Quiet Consensus & Citizen Dividends Already Work",
+      reassurance: "Outrage feeds hide the places where practical deals win: late-2026 bipartisan grid permitting made data centers pay their own power upgrades, Taiwan's Polis resolves deadlocks at >80% agreement, and Alaska/Norway mail citizen dividends.",
+      cards: [
+        { role: "🏛️ 2026 BIPARTISAN WIN", slug: "bipartisan-abundance-grid-permitting-pacts" },
+        { role: "🇹🇼 CONSENSUS TECH", slug: "bridging-consensus-trust" },
+        { role: "💰 CITIZEN EQUITY", slug: "universal-capital-dividends" },
+      ],
+    },
+    {
+      id: "ai-jobs",
+      kicker: "AI & LIVELIHOODS",
+      label: "🤖 Will AI & robots leave workers behind?",
+      title: "Make Every Household an Owner of Automation",
+      reassurance: "Robots and AI only feel threatening under winner-take-all ownership. When workers own their shops via UK EOTs or Mondragon co-ops, automation funds a 4-day week—while NBER telemetry shows 70%+ of AI's value goes directly to household well-being.",
+      cards: [
+        { role: "🤖 2026 PHYSICAL AI", slug: "magic-state-cultivation-physical-ai" },
+        { role: "🏭 WORKER OWNERSHIP", slug: "worker-ownership-trusts-mondragon" },
+        { role: "📊 NBER TELEMETRY", slug: "empirical-ai-economics-telemetry" },
+      ],
+    },
+    {
+      id: "wonder",
+      kicker: "PURPOSE & SCIENTIFIC AWE",
+      label: "🔭 I need genuine wonder right now",
+      title: "A Golden Age of Discovery Is Happening Live",
+      reassurance: "In 2026, humanity returned to lunar orbit on Artemis II, blocked 99.9999% of starlight with the Roman Space Telescope, confirmed pure-force glueballs, saw AI co-pilots shake pure math, and built SpudCell—a synthetic life cycle from scratch.",
+      cards: [
+        { role: "📐 SCIENCE 2026 BOTY", slug: "ai-mathematics-blizzard-2026" },
+        { role: "🚀 MOON & EXOPLANETS", slug: "artemis-ii-roman-deep-space-dawn" },
+        { role: "🧬 SYNTHETIC LIFE", slug: "virtual-cell-spudcell-programmable-life" },
+      ],
+    },
+  ];
+
+  function renderWorryMatcher() {
+    if (!worryPillsGridEl || !worryResultStageEl) return;
+    worryPillsGridEl.innerHTML = WORRY_PRESCRIPTIONS.map((w) => {
+      const active = w.id === state.activeWorryId;
+      return `
+        <button class="worry-pill-btn ${active ? "active" : ""}" type="button" aria-pressed="${active}" data-worry-id="${w.id}">
+          <span class="worry-pill-kicker">${escapeHtml(w.kicker)}</span>
+          <span class="worry-pill-title">${escapeHtml(w.label)}</span>
+        </button>
+      `;
+    }).join("");
+
+    const cur = WORRY_PRESCRIPTIONS.find((w) => w.id === state.activeWorryId) || WORRY_PRESCRIPTIONS[0];
+    const cardsHtml = cur.cards
+      .map((c) => {
+        const item = itemsBySlug.get(c.slug);
+        if (!item) return "";
+        return `
+          <article class="worry-rx-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+                <span class="worry-rx-role">${escapeHtml(c.role)}</span>
+                <span class="metric-chip">${escapeHtml(item.infographic.headlineMetric)}</span>
+              </div>
+              <h4 class="worry-rx-card-title">${escapeHtml(item.title)}</h4>
+              <p class="worry-rx-card-desc">${escapeHtml(item.tagline)}</p>
+            </div>
+            <div>
+              <a href="#${item.id}?mode=report" class="card-btn primary">${item.pillarEmoji} Read Blueprint →</a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+
+    const leadItem = itemsBySlug.get(cur.cards[0].slug);
+
+    worryResultStageEl.innerHTML = `
+      <div>
+        <div class="worry-rx-header">
+          <div>
+            <span class="section-kicker" style="margin:0;">HOPE PRESCRIPTION // ${escapeHtml(cur.kicker)}</span>
+            <h3 class="worry-rx-title">${escapeHtml(cur.title)}</h3>
+          </div>
+        </div>
+        <p class="worry-rx-reassurance">${escapeHtml(cur.reassurance)}</p>
+      </div>
+      <div class="worry-rx-grid">${cardsHtml}</div>
+      <div class="worry-rx-footer">
+        <span style="font-size:0.8rem;color:var(--text-muted);">Share this 3-part antidote with someone feeling overwhelmed today:</span>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button id="worry-share-btn" class="card-btn primary" type="button">🔗 Share Prescription</button>
+          ${leadItem ? `<button id="worry-mint-btn" class="card-btn" type="button" data-mint-id="${leadItem.id}">📸 Open in Postcard Studio</button>` : ""}
+        </div>
+      </div>
+    `;
+
+    document.getElementById("worry-share-btn")?.addEventListener("click", () => {
+      const titles = cur.cards.map((c) => itemsBySlug.get(c.slug)?.title).filter(Boolean).join(" • ");
+      const text = `${cur.title}\n${cur.reassurance}\n\n3 Verified Pathways: ${titles}\nExplore on OneOfMany (Dec 2026 SOTA): ${window.location.origin}${window.location.pathname}#worry-matcher-section`;
+      copyOrShareText(cur.title, text, `${window.location.origin}${window.location.pathname}#worry-matcher-section`);
+    });
+
+    document.getElementById("worry-mint-btn")?.addEventListener("click", (e) => {
+      const id = e.currentTarget.dataset.mintId;
+      if (id && itemsById.has(id)) {
+        state.postcardItemId = id;
+        syncPostcardControls();
+        renderPostcardCanvas();
+        document.getElementById("postcard-studio-section")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
+  worryPillsGridEl?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-worry-id]");
+    if (!btn) return;
+    state.activeWorryId = btn.dataset.worryId;
+    renderWorryMatcher();
+  });
   const HIDDEN_ABUNDANCE_GAINS = [
     {
       name: "Zero-Price Knowledge, Maps & Video Welfare (GDP-B)",
@@ -789,6 +1124,28 @@
       ],
       slug: "lidar-agent-citizen-archaeology",
     },
+    {
+      myth: "“Pancreatic cancer, HIV, and Type 1 diabetes are permanent life sentences science can barely dent.”",
+      reality:
+        "2026 shattered three medical walls at once: Revolution Medicines' oral RAS(ON) pill daraxonrasib doubled metastatic pancreatic cancer survival in Phase 3 (13.2 vs 6.7 mo, HR 0.40, ASCO 2026 Plenary); twice-yearly injectable lenacapavir & Oxford's R21 malaria vaccine began global generic/Gavi rollouts; and Vertex's zimislecel stem-cell islets entered Phase 3 for insulin independence.",
+      proofLinks: [
+        { label: "ASCO 2026 RASolute 302", url: "https://www.dana-farber.org/" },
+        { label: "Global Fund Lenacapavir", url: "https://www.theglobalfund.org/" },
+        { label: "Vertex Zimislecel", url: "https://www.vrtx.com/" },
+      ],
+      slug: "daraxonrasib-undruggable-cancer",
+    },
+    {
+      myth: "“International treaties and national grid politics are permanently paralyzed by division.”",
+      reality:
+        "On January 17, 2026, the UN High Seas Treaty (BBNJ) entered legally binding force across two-thirds of Earth's oceans after 60+ ratifications. Meanwhile, late-2026's Bipartisan American Affordability and Jobs Act (BAAJA) streamlined clean-grid permitting while legally requiring AI data centers to pay for their own grid upgrades.",
+      proofLinks: [
+        { label: "UN High Seas Treaty", url: "https://www.un.org/bbnjagreement/" },
+        { label: "WRI Policy Analysis", url: "https://www.wri.org/" },
+        { label: "Canary Media Grid", url: "https://www.canarymedia.com/" },
+      ],
+      slug: "high-seas-bbnj-planetary-commons",
+    },
   ];
 
   function renderMythBusters() {
@@ -969,6 +1326,24 @@
         "thermodynamic-computing-tsus",
         "lidar-agent-citizen-archaeology",
         "empirical-ai-economics-telemetry",
+      ],
+    },
+    {
+      kicker: "SYNERGY 08 // THE 2026 GLOBAL LEAPFROG",
+      name: "Global South Solar × Open Digital Public Infrastructure × Twice-Yearly Disease Eradication",
+      inputs: [
+        { label: "☀️ Pakistan & Africa Solar Leapfrog", slug: "global-south-solar-leapfrog" },
+        { label: "📱 Open DPI & Public AI Rails", slug: "global-dpi-public-ai-commons" },
+        { label: "💉 Lenacapavir & R21 Rollout", slug: "lenacapavir-r21-global-disease-eradication" },
+      ],
+      resultTitle: "Billions Skip Fossil Debt, Predatory Banking & Preventable Epidemics Together",
+      resultDesc:
+        "Plunging PV and battery prices pair with zero-fee UPI/Pix/M-Pesa digital rails to power off-grid clinics and Pay-As-You-Go micro-utilities, delivering cold-chain R21 malaria vaccines and twice-yearly HIV prevention while China's clean-tech scale pushes global emissions toward peak.",
+      slugs: [
+        "global-south-solar-leapfrog",
+        "global-dpi-public-ai-commons",
+        "lenacapavir-r21-global-disease-eradication",
+        "great-2026-acceleration-manifesto",
       ],
     },
   ];
@@ -1154,20 +1529,20 @@
   // Voices & Human Stories
   function renderVoicesAndStories() {
     if (!voicesQuotesPanelEl || !voicesStoriesPanelEl) return;
-    // Curate 12 standout quotes across humane conventions & SOTA engines
+    // Curate 12 standout quotes across humane conventions & Dec 2026 SOTA engines
     const featuredSlugs = [
+      "great-2026-acceleration-manifesto",
+      "daraxonrasib-undruggable-cancer",
+      "high-seas-bbnj-planetary-commons",
       "scarcity-mindset-to-abundance-trust",
       "hidden-consumer-surplus-abundance",
       "buurtzorg-autonomous-neighborhood-care",
       "trieste-geel-community-mental-health",
       "worker-ownership-trusts-mondragon",
-      "palaces-for-the-people-tool-libraries",
       "iceland-planet-youth-belonging",
       "fusion-power",
       "symbiotic-civic-data-centers",
-      "craving-reset-mental-health",
-      "universal-capital-dividends",
-      "empirical-ai-economics-telemetry",
+      "artemis-ii-roman-deep-space-dawn",
     ];
     const quoteItems = featuredSlugs.map((s) => itemsBySlug.get(s)).filter(Boolean);
 
@@ -1190,18 +1565,18 @@
       .join("");
 
     const storySlugs = [
+      "daraxonrasib-undruggable-cancer",
+      "global-south-solar-leapfrog",
       "buurtzorg-autonomous-neighborhood-care",
       "dementia-villages-green-house-elders",
       "vision-zero-streets-transit-freedom",
       "lawyer-free-civic-justice-clean-slate",
-      "community-solar-gardens-bill-shields",
       "universal-culinary-school-kitchens",
       "neuvola-baby-box-parental-start",
       "medical-debt-abolition-pools",
       "iceland-planet-youth-belonging",
       "bipartisan-yimby-parking-liberation",
-      "hidden-consumer-surplus-abundance",
-      "symbiotic-civic-data-centers",
+      "artemis-ii-roman-deep-space-dawn",
     ];
     const storyItems = storySlugs.map((s) => itemsBySlug.get(s)).filter(Boolean);
 
@@ -1382,6 +1757,30 @@
       sourceLabel: "Brazil PNAE & Madhus",
       sourceUrl: "https://frac.org/programs/national-school-lunch-program/free-school-meals-for-all",
     },
+    {
+      place: "🌊 60+ Nations (UN BBNJ)",
+      model: "High Seas Treaty in Binding Force (Jan 2026)",
+      fact: "Entered legally binding international force on Jan 17, 2026—creating Marine Protected Area authority across two-thirds of Earth's oceans plus fair marine genetic benefit-sharing.",
+      slug: "high-seas-bbnj-planetary-commons",
+      sourceLabel: "UN High Seas Treaty",
+      sourceUrl: "https://www.un.org/bbnjagreement/",
+    },
+    {
+      place: "🇵🇰🌍 Pakistan, India & Africa",
+      model: "Solar Leapfrog + DPI + R21/Lenacapavir",
+      fact: "Renewables passed 33% of global power ahead of coal as Pakistan's rooftop solar boom, African PAYG mini-grids, UPI rails, and R21/Lenacapavir rollouts leapfrog legacy fossils and disease.",
+      slug: "global-south-solar-leapfrog",
+      sourceLabel: "Ember & RMI Leapfrog",
+      sourceUrl: "https://rmi.org/",
+    },
+    {
+      place: "🇺🇸 U.S. Bipartisan Grid Pact",
+      model: "BAAJA Permitting & Data-Center Ratepayer Shield",
+      fact: "Late-2026 bipartisan legislation streamlined clean transmission and geothermal permitting while mandating that hyperscale AI data centers pay for their own grid upgrades—not families.",
+      slug: "bipartisan-abundance-grid-permitting-pacts",
+      sourceLabel: "WRI Grid Policy",
+      sourceUrl: "https://www.wri.org/",
+    },
   ];
 
   function renderGlobalProofs() {
@@ -1404,6 +1803,412 @@
       `;
     }).join("");
   }
+
+  // ==================== 5B. FUTURE POSTCARD STUDIO & VIRAL SHARING ====================
+  const POSTCARD_THEMES = {
+    solar: {
+      bgTop: "#fffdf8",
+      bgBottom: "#eef8f3",
+      cardSurface: "#ffffff",
+      textPrimary: "#13201c",
+      textMuted: "#475c54",
+      accent: "#047857",
+      accentSoft: "#d1fae5",
+      amber: "#b45309",
+      amberSoft: "#fef3c7",
+      rose: "#be123c",
+      roseSoft: "#ffe4e6",
+      border: "#cbd5cf",
+    },
+    starlight: {
+      bgTop: "#061116",
+      bgBottom: "#0c222b",
+      cardSurface: "#102833",
+      textPrimary: "#f2f8f6",
+      textMuted: "#9db8b0",
+      accent: "#34d399",
+      accentSoft: "rgba(52, 211, 153, 0.16)",
+      amber: "#fbbf24",
+      amberSoft: "rgba(251, 191, 36, 0.16)",
+      rose: "#fb7185",
+      roseSoft: "rgba(251, 113, 133, 0.16)",
+      border: "#274754",
+    },
+    terracotta: {
+      bgTop: "#fbf5ec",
+      bgBottom: "#f5e9d8",
+      cardSurface: "#fffaf3",
+      textPrimary: "#231914",
+      textMuted: "#5e4a40",
+      accent: "#b45309",
+      accentSoft: "#fde68a",
+      amber: "#047857",
+      amberSoft: "#d1fae5",
+      rose: "#be123c",
+      roseSoft: "#ffe4e6",
+      border: "#dfd0be",
+    },
+  };
+
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = "";
+    let idx = 0;
+    while (idx < words.length) {
+      const w = words[idx];
+      const test = current ? current + " " + w : w;
+      if (ctx.measureText(test).width <= maxWidth) {
+        current = test;
+        idx++;
+      } else {
+        if (current) {
+          if (lines.length === maxLines - 1) {
+            break;
+          }
+          lines.push(current);
+          current = w;
+          idx++;
+        } else {
+          lines.push(w);
+          idx++;
+          if (lines.length === maxLines) break;
+        }
+      }
+    }
+    if (current && lines.length < maxLines) {
+      if (idx < words.length) {
+        current = current.replace(/[,.;:!?—–-]+$/g, "").trim();
+        while (ctx.measureText(current + "…").width > maxWidth && current.length > 8) {
+          current = current.slice(0, -1).replace(/[,.;:!?—–-\s]+$/g, "");
+        }
+        current += "…";
+      }
+      lines.push(current);
+    }
+    return lines;
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.closePath();
+  }
+
+  function drawPostcardOnCanvas(canvas, item, themeId) {
+    if (!canvas || !item) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const palette = POSTCARD_THEMES[themeId] || POSTCARD_THEMES.solar;
+    const W = 1200;
+    const H = 630;
+    canvas.width = W;
+    canvas.height = H;
+
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, palette.bgTop);
+    bgGrad.addColorStop(1, palette.bgBottom);
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle decorative geometric rings on right
+    ctx.save();
+    ctx.strokeStyle = palette.accent;
+    ctx.globalAlpha = 0.09;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(1070, 120, 190, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(1070, 120, 130, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Header badge & headline metric pill
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    const kickerText = `${item.pillarEmoji} ONEOFMANY • DEC 2026 SOTA • ${item.pillarShort.toUpperCase()}`;
+    ctx.fillStyle = palette.accent;
+    ctx.fillText(kickerText, 56, 66);
+
+    const metricLabel = item.infographic.headlineMetric;
+    ctx.font = '800 22px "JetBrains Mono", monospace';
+    const mWidth = Math.min(420, ctx.measureText(metricLabel).width + 38);
+    drawRoundedRect(ctx, W - 56 - mWidth, 34, mWidth, 44, 22);
+    ctx.fillStyle = palette.amberSoft;
+    ctx.fill();
+    ctx.strokeStyle = palette.amber;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = palette.amber;
+    ctx.textAlign = "center";
+    ctx.fillText(metricLabel, W - 56 - mWidth / 2, 63);
+    ctx.textAlign = "left";
+
+    // Main Title
+    ctx.font = '800 38px "Fraunces", Georgia, serif';
+    ctx.fillStyle = palette.textPrimary;
+    const titleLines = wrapCanvasText(ctx, item.title, W - 112, 2);
+    let yCursor = 126;
+    for (const line of titleLines) {
+      ctx.fillText(line, 56, yCursor);
+      yCursor += 48;
+    }
+
+    // Tagline
+    ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = palette.textMuted;
+    const tagLines = wrapCanvasText(ctx, item.tagline, W - 112, 2);
+    yCursor += 6;
+    for (const line of tagLines) {
+      ctx.fillText(line, 56, yCursor);
+      yCursor += 28;
+    }
+
+    // Two comparison cards: Old Cynic Myth vs 2026 Reality
+    const boxY = Math.max(255, yCursor + 18);
+    const boxH = 264;
+    const boxW = 528;
+
+    // Left: Cynic Myth
+    drawRoundedRect(ctx, 56, boxY, boxW, boxH, 18);
+    ctx.fillStyle = palette.cardSurface;
+    ctx.fill();
+    ctx.strokeStyle = palette.border;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    drawRoundedRect(ctx, 56, boxY, 6, boxH, 3);
+    ctx.fillStyle = palette.rose;
+    ctx.fill();
+
+    ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillStyle = palette.rose;
+    ctx.fillText("😒 OLD CYNICAL REFLEX", 82, boxY + 34);
+
+    ctx.font = '500 19px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = palette.textPrimary;
+    const mythLines = wrapCanvasText(ctx, `“${item.cynicBelief}”`, boxW - 48, 6);
+    let myY = boxY + 72;
+    for (const line of mythLines) {
+      ctx.fillText(line, 82, myY);
+      myY += 28;
+    }
+
+    // Right: 2026 Breakthrough Reality
+    const rightX = 616;
+    drawRoundedRect(ctx, rightX, boxY, boxW, boxH, 18);
+    ctx.fillStyle = palette.cardSurface;
+    ctx.fill();
+    ctx.strokeStyle = palette.accent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    drawRoundedRect(ctx, rightX, boxY, 6, boxH, 3);
+    ctx.fillStyle = palette.accent;
+    ctx.fill();
+
+    ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillStyle = palette.accent;
+    ctx.fillText("🌱 VERIFIED 2026 BREAKTHROUGH", rightX + 26, boxY + 34);
+
+    ctx.font = '600 19px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = palette.textPrimary;
+    const realLines = wrapCanvasText(ctx, item.breakthroughCounter, boxW - 48, 6);
+    let rlY = boxY + 72;
+    for (const line of realLines) {
+      ctx.fillText(line, rightX + 26, rlY);
+      rlY += 28;
+    }
+
+    // Footer bar
+    const proofText = (item.globalPrecedents?.[0] || item.companiesAndLabs?.[0] || "Carbon Edition (150 Pathways)").slice(0, 58);
+    ctx.font = '600 16px "JetBrains Mono", monospace';
+    ctx.fillStyle = palette.textMuted;
+    ctx.fillText(`🌍 Proof: ${proofText}`, 56, H - 36);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = palette.accent;
+    ctx.fillText("OneOfMany • 150 Pathways to Flourishing", W - 56, H - 36);
+    ctx.textAlign = "left";
+  }
+
+  function renderPostcardCanvas() {
+    const item = itemsById.get(state.postcardItemId) || catalog.items[0];
+    if (!item || !postcardCanvasEl) return;
+    drawPostcardOnCanvas(postcardCanvasEl, item, state.postcardTheme);
+  }
+
+  function downloadPostcardPng(item) {
+    if (!item) return;
+    const targetCanvas = document.createElement("canvas");
+    drawPostcardOnCanvas(targetCanvas, item, state.postcardTheme);
+    const triggerDownload = (url) => {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `oneofmany-${item.slug}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Saved PNG postcard for "${item.title.slice(0, 42)}…"`);
+    };
+    if (typeof targetCanvas.toBlob === "function") {
+      targetCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }, "image/png");
+    } else {
+      triggerDownload(targetCanvas.toDataURL("image/png"));
+    }
+  }
+
+  function buildSocialCaption(item) {
+    const url = `${window.location.origin}${window.location.pathname}#${item.id}?mode=report`;
+    return `Tired of hearing "${item.cynicBelief}"?\n\nHere is the Dec 2026 reality (${item.infographic.headlineMetric}):\n${item.breakthroughCounter}\n\nExplore the full evidence & storyboards on OneOfMany:\n${url}`;
+  }
+
+  async function copyOrShareText(title, text, url) {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+        showToast("Shared successfully!");
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Copied shareable link & summary to clipboard!");
+    } catch (_) {
+      showToast("Ready to share: copy the URL from your address bar.");
+    }
+  }
+
+  function sharePathway(item) {
+    if (!item) return;
+    const url = `${window.location.origin}${window.location.pathname}#${item.id}?mode=report`;
+    const text = buildSocialCaption(item);
+    copyOrShareText(`${item.title} | OneOfMany`, text, url);
+  }
+
+  function syncPostcardControls() {
+    if (postcardSelectEl && state.postcardItemId) {
+      postcardSelectEl.value = state.postcardItemId;
+    }
+    document.querySelectorAll("[data-postcard-pick]").forEach((btn) => {
+      const active = btn.dataset.postcardPick === state.postcardItemId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelectorAll("[data-postcard-theme]").forEach((btn) => {
+      const active = btn.dataset.postcardTheme === state.postcardTheme;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function initPostcardStudio() {
+    if (!postcardSelectEl || !postcardCanvasEl) return;
+    const defaultItem = itemsBySlug.get("great-2026-acceleration-manifesto") || catalog.items[0];
+    state.postcardItemId = defaultItem?.id || null;
+
+    postcardSelectEl.innerHTML = catalog.items
+      .map(
+        (item) =>
+          `<option value="${escapeHtml(item.id)}">${item.pillarEmoji} ${escapeHtml(item.title)}</option>`
+      )
+      .join("");
+
+    const quickPickSlugs = [
+      { slug: "great-2026-acceleration-manifesto", label: "Dec 2026 Manifesto" },
+      { slug: "ai-mathematics-blizzard-2026", label: "Science BOTY Math" },
+      { slug: "daraxonrasib-undruggable-cancer", label: "2× Pancreatic Survival" },
+      { slug: "high-seas-bbnj-planetary-commons", label: "High Seas Treaty" },
+      { slug: "global-south-solar-leapfrog", label: "Global South Solar" },
+      { slug: "artemis-ii-roman-deep-space-dawn", label: "Artemis II & Roman" },
+    ];
+    if (postcardQuickPicksEl) {
+      postcardQuickPicksEl.innerHTML = quickPickSlugs
+        .map((q) => {
+          const item = itemsBySlug.get(q.slug);
+          if (!item) return "";
+          return `<button class="postcard-pick-chip" type="button" data-postcard-pick="${escapeHtml(item.id)}" aria-pressed="false">${escapeHtml(q.label)}</button>`;
+        })
+        .join("");
+    }
+
+    syncPostcardControls();
+    renderPostcardCanvas();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => renderPostcardCanvas());
+    }
+  }
+
+  postcardSelectEl?.addEventListener("change", (e) => {
+    state.postcardItemId = e.target.value;
+    syncPostcardControls();
+    renderPostcardCanvas();
+  });
+
+  postcardQuickPicksEl?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-postcard-pick]");
+    if (!btn) return;
+    state.postcardItemId = btn.dataset.postcardPick;
+    syncPostcardControls();
+    renderPostcardCanvas();
+  });
+
+  document.querySelectorAll("[data-postcard-theme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.postcardTheme = btn.dataset.postcardTheme;
+      syncPostcardControls();
+      renderPostcardCanvas();
+    });
+  });
+
+  postcardDownloadBtn?.addEventListener("click", () => {
+    const item = itemsById.get(state.postcardItemId) || catalog.items[0];
+    downloadPostcardPng(item);
+  });
+
+  postcardCopyCaptionBtn?.addEventListener("click", async () => {
+    const item = itemsById.get(state.postcardItemId) || catalog.items[0];
+    if (!item) return;
+    try {
+      await navigator.clipboard.writeText(buildSocialCaption(item));
+      showToast("Copied ready-made social caption + link!");
+    } catch (_) {
+      showToast("Could not access clipboard automatically—copy from the pathway page.");
+    }
+  });
+
+  postcardShareBtn?.addEventListener("click", () => {
+    const item = itemsById.get(state.postcardItemId) || catalog.items[0];
+    sharePathway(item);
+  });
+
+  detailPostcardBtn?.addEventListener("click", () => {
+    const item = itemsById.get(state.activeItemId);
+    downloadPostcardPng(item);
+  });
+
+  detailShareBtn?.addEventListener("click", () => {
+    const item = itemsById.get(state.activeItemId);
+    sharePathway(item);
+  });
+
+  hopeSaveCardBtn?.addEventListener("click", () => {
+    const item = itemsById.get(state.currentHopeItemId);
+    downloadPostcardPng(item);
+  });
+
+  hopeShareBtn?.addEventListener("click", () => {
+    const item = itemsById.get(state.currentHopeItemId);
+    sharePathway(item);
+  });
 
   // ==================== 6. MARKDOWN, KATEX & MERMAID RENDERER ====================
   function initMermaidTheme() {
@@ -1579,6 +2384,7 @@
     const q = state.searchQuery.trim().toLowerCase();
     return catalog.items.filter((item) => {
       if (state.pillarFilter !== "all" && item.pillarId !== state.pillarFilter) return false;
+      if (state.lensFilter === "dec2026" && !item.isDec2026) return false;
       if (state.lensFilter === "conventions" && (!item.isConventionBreaker || item.isDeepLab)) return false;
       if (state.lensFilter === "abundance" && (item.isConventionBreaker || item.isDeepLab)) return false;
       if (state.lensFilter === "new" && !item.isNewInCarbon) return false;
@@ -1610,7 +2416,9 @@
         const linksHtml = pItems
           .map((item) => {
             const isActive = item.id === state.activeItemId;
-            const badge = item.isDeepLab
+            const badge = item.isDec2026
+              ? `<span class="mini-tag mini-dec2026">DEC 26</span>`
+              : item.isDeepLab
               ? `<span class="mini-tag mini-lab">LAB</span>`
               : item.isConventionBreaker
               ? `<span class="mini-tag mini-conv">NORM</span>`
@@ -1669,12 +2477,15 @@
     const hideEditorial = state.searchQuery.trim().length > 1;
     homeViewEl?.classList.toggle("searching", hideEditorial);
     [
+      "dispatch-strip",
+      "worry-matcher-section",
       "shared-reality-section",
       "mythbuster-section",
       "synergy-section",
       "budget-section",
       "voices-section",
       "global-section",
+      "postcard-studio-section",
     ].forEach((secId) => {
       const el = document.getElementById(secId);
       if (el) el.hidden = hideEditorial;
@@ -1687,7 +2498,9 @@
 
         const cardsHtml = pItems
           .map((item) => {
-            const newChip = item.isDeepLab
+            const newChip = item.isDec2026
+              ? `<span class="mini-tag mini-dec2026">🔥 DEC 2026</span>${item.isDeepLab ? `<span class="mini-tag mini-lab">🔬 DEEP LAB</span>` : ""}`
+              : item.isDeepLab
               ? `<span class="mini-tag mini-lab">🔬 DEEP LAB</span>`
               : item.isConventionBreaker
               ? `<span class="mini-tag mini-conv">🤝 CONVENTION</span>`
@@ -2018,12 +2831,14 @@
 
   const HOME_SECTION_ANCHORS = new Set([
     "hero-anchor",
+    "worry-matcher-section",
     "shared-reality-section",
     "mythbuster-section",
     "synergy-section",
     "budget-section",
     "voices-section",
     "global-section",
+    "postcard-studio-section",
     "atlas-directory",
   ]);
 
@@ -2202,12 +3017,15 @@
 
   // ==================== 11. BOOTSTRAP ====================
   setSidebarOpen(false);
+  renderDispatchStrip();
+  renderWorryMatcher();
   renderSharedReality();
   renderMythBusters();
   renderSynergyReactor();
   renderBudgetSimulator();
   renderVoicesAndStories();
   renderGlobalProofs();
+  initPostcardStudio();
   parseHashAndRoute();
 
   // Immediately open a random breakthrough spotlight on the landing page

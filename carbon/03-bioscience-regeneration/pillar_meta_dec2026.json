@@ -1,0 +1,556 @@
+[
+  {
+    "slug": "daraxonrasib-undruggable-cancer",
+    "pillarId": "bioscience-regeneration",
+    "folderRel": "carbon/03-bioscience-regeneration/daraxonrasib-undruggable-cancer",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": true,
+    "isDeepLab": false,
+    "isConventionBreaker": false,
+    "title": "Drugging the \"Undruggable\" KRAS: Daraxonrasib Doubling Pancreatic Cancer Survival (ASCO 2026)",
+    "tagline": "Once-daily oral RAS(ON) tri-complex inhibitor daraxonrasib doubled median survival in metastatic pancreatic cancer (13.2 vs. 6.7 months, HR 0.40) at the May 2026 ASCO Plenary.",
+    "cynicBelief": "For forty years, KRAS has been cancer's smooth, pocketless 'Death Star'—mathematically undruggable, leaving >90% of pancreatic cancer patients condemned to brutal IV chemotherapy and survival measured in months.",
+    "breakthroughCounter": "Presented at the ASCO Annual Meeting Plenary on May 31, 2026 and published in NEJM by Dr. Brian M. Wolpin (Dana-Farber, Nature's 10 2026), Revolution Medicines' Phase 3 RASolute 302 trial proved once-daily oral daraxonrasib (RMC-6236) doubled median overall survival in previously treated metastatic PDAC to 13.2 vs. 6.7 months (HR 0.40, p < 0.0001) and doubled progression-free survival (7.2 vs. 3.6 months) with manageable oral tolerability.",
+    "socialNormShift": "Replacing pancreatic cancer nihilism and hospital IV infusion chairs with once-daily oral targeted RAS(ON) therapy at home, paired with first-line combinations and personalized neoantigen vaccines.",
+    "humanStory": {
+      "protagonist": "Arthur Okafor, 61-Year-Old Structural Engineer",
+      "location": "Boston, Massachusetts",
+      "snippet": "Riding the Boston Harbor ferry with bridge blueprints and Kenyan coffee in 2030, Arthur takes one daily oral RAS(ON) pill with toast instead of enduring biweekly infusion-chair FOLFIRINOX."
+    },
+    "quote": {
+      "text": "For forty years, pancreatic cancer patients with KRAS-driven disease saw almost no survival breakthroughs from targeted therapy. Seeing a once-daily oral RAS(ON) inhibitor double overall survival in a randomized Phase 3 trial marks a watershed inflection point for patients and oncology.",
+      "author": "Dr. Brian M. Wolpin",
+      "role": "Director of the Gastrointestinal Cancer Center, Dana-Farber Cancer Institute (ASCO 2026 Plenary / Nature's 10 2026)",
+      "url": "https://www.dana-farber.org/"
+    },
+    "companiesAndLabs": [
+      "Revolution Medicines (Daraxonrasib / RMC-6236)",
+      "Dana-Farber Cancer Institute (Dr. Brian M. Wolpin)",
+      "ASCO Annual Meeting Plenary 2026",
+      "New England Journal of Medicine (NEJM)"
+    ],
+    "companyLinks": [
+      {
+        "name": "Revolution Medicines (Daraxonrasib / RMC-6236)",
+        "url": "https://www.revmed.com/"
+      },
+      {
+        "name": "Dana-Farber Cancer Institute (Dr. Brian M. Wolpin)",
+        "url": "https://www.dana-farber.org/"
+      },
+      {
+        "name": "ASCO Annual Meeting Plenary 2026",
+        "url": "https://www.asco.org/"
+      },
+      {
+        "name": "New England Journal of Medicine (NEJM)",
+        "url": "https://www.nejm.org/"
+      }
+    ],
+    "globalPrecedents": [
+      "Phase 3 RASolute 302 Trial (ASCO Plenary, May 31, 2026)",
+      "NEJM Pivotal Metastatic PDAC Publication (2026)",
+      "Dana-Farber & Nature's 10 Translational Oncology Recognition (2026)",
+      "Global First-Line PDAC & Regulatory Submission Trials"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Phase 3 RASolute 302 Trial (ASCO Plenary, May 31, 2026)",
+        "url": "https://www.asco.org/"
+      },
+      {
+        "name": "NEJM Pivotal Metastatic PDAC Publication (2026)",
+        "url": "https://www.nejm.org/"
+      },
+      {
+        "name": "Dana-Farber & Nature's 10 Translational Oncology Recognition (2026)",
+        "url": "https://www.dana-farber.org/"
+      },
+      {
+        "name": "Revolution Medicines Global Regulatory Submissions",
+        "url": "https://www.revmed.com/"
+      }
+    ],
+    "synergyLinks": [
+      "personalized-mrna-cancer-vaccines",
+      "self-driving-labs",
+      "alphagenome2-cellstate-genomics",
+      "healthcare-without-billing"
+    ],
+    "infographic": {
+      "headlineMetric": "2× Survival (HR 0.40)",
+      "headlineLabel": "13.2 vs 6.7 Mo in Metastatic PDAC",
+      "unit": "Median Overall Survival in Previously Treated Metastatic PDAC (Months)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2023,
+          "label": "Standard Second-Line IV Chemotherapy",
+          "value": 6.7,
+          "display": "6.7 Months"
+        },
+        {
+          "year": 2026,
+          "label": "ASCO Plenary: Oral Daraxonrasib (RASolute 302)",
+          "value": 13.2,
+          "display": "13.2 Mo (2×)"
+        },
+        {
+          "year": 2029,
+          "label": "First-Line RAS(ON) + Chemo / Immunotherapy",
+          "value": 24,
+          "display": "~24 Months"
+        },
+        {
+          "year": 2033,
+          "label": "RAS(ON) + Personalized Neoantigen mRNA Cure Stack",
+          "value": 42,
+          "display": "36–48+ Mo"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Death Risk Drop",
+          "value": "HR 0.40",
+          "detail": "60% reduction in risk of death (p < 0.0001)"
+        },
+        {
+          "label": "PFS Doubled",
+          "value": "7.2 vs 3.6 Mo",
+          "detail": "Doubled progression-free survival over IV chemo"
+        },
+        {
+          "label": "PDAC KRAS Driver",
+          "value": ">90% Tumors",
+          "detail": "Tri-complex CYPA glue locks active RAS(ON)"
+        },
+        {
+          "label": "Dosing Format",
+          "value": "1× Daily Pill",
+          "detail": "Manageable oral outpatient tolerability"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "lenacapavir-r21-global-disease-eradication",
+    "pillarId": "bioscience-regeneration",
+    "folderRel": "carbon/03-bioscience-regeneration/lenacapavir-r21-global-disease-eradication",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": true,
+    "isDeepLab": false,
+    "isConventionBreaker": true,
+    "title": "Ending HIV & Malaria in Our Lifetime: Twice-Yearly Lenacapavir & R21/Matrix-M Global Rollout",
+    "tagline": "Twice-yearly injectable HIV PrEP lenacapavir and tens of millions of R21/Matrix-M malaria vaccine doses shattered the 10-year Global South access lag across Africa and Latin America in 2026.",
+    "cynicBelief": "Lifesaving vaccines and HIV prevention drugs only protect wealthy capitals; in rural Africa and Latin America, daily pills carry stigma and generic access always lags a decade behind FDA approval.",
+    "breakthroughCounter": "Following mid-2025 FDA approval and WHO endorsement, twice-yearly injectable lenacapavir achieved an unprecedentedly rapid 2026 global rollout via Global Fund, PEPFAR, Gates Foundation, and PAHO agreements mobilizing originator and quality-assured generics; concurrently, Oxford & Serum Institute's R21/Matrix-M malaria vaccine scaled to tens of millions of doses across dozens of African countries via Gavi, UNICEF, and WHO.",
+    "socialNormShift": "Abolishing the 10-year Global South medical access lag through Day-1 generic mobilization, while replacing stigmatized daily HIV pills with discreet two-shots-a-year protection and seasonal malaria shields.",
+    "humanStory": {
+      "protagonist": "Grace Achieng, 22-Year-Old Nursing Student & Dr. Samuel Ochieng",
+      "location": "Kisumu, Kenya",
+      "snippet": "Riding to a solar-cooled neighborhood clinic every April and October, Grace gets a five-minute lenacapavir HIV shield while nearby pediatric wards celebrate zero severe cerebral malaria admissions thanks to seasonal R21 boosters."
+    },
+    "quote": {
+      "text": "For the first time in the history of global health, we are deploying a six-month HIV prevention shield and a high-volume malaria vaccine across the highest-burden communities in real time—compressing a decade of inequity into a single coordinated rollout.",
+      "author": "Global Health Access Coalition",
+      "role": "2026 HIV & Malaria Elimination Deployment Briefing",
+      "url": "https://www.theglobalfund.org/"
+    },
+    "companiesAndLabs": [
+      "The Global Fund & PEPFAR",
+      "World Health Organization (WHO)",
+      "Gavi, the Vaccine Alliance & UNICEF",
+      "Gates Foundation",
+      "Pan American Health Organization (PAHO)"
+    ],
+    "companyLinks": [
+      {
+        "name": "The Global Fund (Lenacapavir Access Partnership)",
+        "url": "https://www.theglobalfund.org/"
+      },
+      {
+        "name": "World Health Organization (WHO PrEP & Malaria Guidelines)",
+        "url": "https://www.who.int/"
+      },
+      {
+        "name": "Gavi, the Vaccine Alliance (R21/Matrix-M Scale-Up)",
+        "url": "https://www.gavi.org/"
+      },
+      {
+        "name": "Gates Foundation (Generic Volume Guarantees)",
+        "url": "https://www.gatesfoundation.org/"
+      },
+      {
+        "name": "Pan American Health Organization (PAHO Regional Supply)",
+        "url": "https://www.paho.org/"
+      }
+    ],
+    "globalPrecedents": [
+      "Global Fund, PEPFAR, Gates & PAHO 2026 Lenacapavir Access Agreements",
+      "WHO Twice-Yearly Injectable PrEP Recommendation & Prequalification",
+      "Gavi / UNICEF / WHO R21/Matrix-M Rollout Across Dozens of African Nations",
+      "Seasonal Pre-Monsoon Pediatric Malaria Immunization Campaigns"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Global Fund, PEPFAR, Gates & PAHO 2026 Lenacapavir Access Agreements",
+        "url": "https://www.theglobalfund.org/"
+      },
+      {
+        "name": "WHO Twice-Yearly Injectable PrEP Recommendation",
+        "url": "https://www.who.int/"
+      },
+      {
+        "name": "Gavi / WHO R21/Matrix-M Continental Rollout",
+        "url": "https://www.gavi.org/"
+      },
+      {
+        "name": "PAHO Latin America & Caribbean Access Compact",
+        "url": "https://www.paho.org/"
+      }
+    ],
+    "synergyLinks": [
+      "cell-free-on-demand-biomanufacturing",
+      "aerial-hyperlocal-logistics",
+      "global-south-solar-leapfrog",
+      "invivo-crispr-cures"
+    ],
+    "infographic": {
+      "headlineMetric": "2 Shots / Year HIV Shield",
+      "headlineLabel": "Historic Global Generic & R21 Malaria Scale-Up",
+      "unit": "Global South Access Lag From Originator Approval to Generic Scale (Months)",
+      "lowerIsBetter": true,
+      "trajectory": [
+        {
+          "year": 2003,
+          "label": "Legacy Antiretrovirals (Decade-Long Access Gap)",
+          "value": 120,
+          "display": "120 Months"
+        },
+        {
+          "year": 2026,
+          "label": "Lenacapavir Pact + Tens of Millions of R21 Doses",
+          "value": 18,
+          "display": "<18 Months"
+        },
+        {
+          "year": 2029,
+          "label": "Quality-Assured Generic Parity Across Africa & LatAm",
+          "value": 6,
+          "display": "6 Months"
+        },
+        {
+          "year": 2033,
+          "label": "Simultaneous Global Launch & Epidemic Elimination",
+          "value": 1,
+          "display": "Day-1 Parity"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "HIV PrEP Cadence",
+          "value": "2× / Year",
+          "detail": "Subcutaneous capsid shield ends daily pill stigma"
+        },
+        {
+          "label": "Malaria Vaccine",
+          "value": "10M+ Doses",
+          "detail": "R21/Matrix-M scaled across dozens of African nations"
+        },
+        {
+          "label": "Access Coalition",
+          "value": "5 Global Pacts",
+          "detail": "Global Fund, PEPFAR, Gates, PAHO & Gavi/WHO"
+        },
+        {
+          "label": "Seasonal Protection",
+          "value": "~75% Drop",
+          "detail": "Clinical malaria reduction in seasonal campaigns"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "stem-cell-diabetes-sensory-cures",
+    "pillarId": "bioscience-regeneration",
+    "folderRel": "carbon/03-bioscience-regeneration/stem-cell-diabetes-sensory-cures",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": true,
+    "isDeepLab": false,
+    "isConventionBreaker": false,
+    "title": "Functional Cures for Type 1 Diabetes & Congenital Deafness: Zimislecel Islets & OTOF Gene Restoration",
+    "tagline": "Phase 3 zimislecel stem-cell islets delivering insulin independence, OTOF inner-ear gene cures for congenital deafness, and 2026 Breakthrough Prize laureates usher in one-time biological restoration.",
+    "cynicBelief": "Stem-cell cures and genetic sensory restorations have been 'five years away' forever—Type 1 diabetics will always rely on pumps and midnight alarms, and congenitally deaf children will never hear unassisted speech.",
+    "breakthroughCounter": "Vertex's stem-cell-derived islet therapy zimislecel (VX-880) advanced deep into Phase 3 trials after landmark NEJM results showing sustained insulin independence and eliminated severe hypoglycemia, joined by immune-barrier-reducing VX-017; OTOF gene therapies restored natural hearing to children via accelerated regulatory paths; AAV/lipid therapies cut severe familial LDL by 80–90%; and the 2026 Breakthrough Prize honored gene-therapy pioneers Orkin, Thein, Bennett, High, and Maguire.",
+    "socialNormShift": "Transitioning lifelong chronic disease and prosthetic management into one-time biological restoration—backed by outcome-based cure financing and newborn genetic screening.",
+    "humanStory": {
+      "protagonist": "Hannah Lindqvist, 19-Year-Old Rower & Ren Takahashi, 4-Year-Old Pianist",
+      "location": "Ann Arbor, Michigan & Osaka, Japan",
+      "snippet": "Hannah rows at dawn with zero insulin pumps or midnight alarms thanks to engrafted zimislecel islets, while four-year-old Ren—born deaf with OTOF mutations—hears his mother's whisper and plays acoustic piano."
+    },
+    "quote": {
+      "text": "Seeing children born into complete genetic silence turn toward a whispered voice—and watching adults with brittle Type 1 diabetes live free of insulin injections and hypoglycemic terror—proves that gene and cell therapies have matured from experimental miracles into durable cures.",
+      "author": "2026 Regenerative & Gene Therapy Consortium",
+      "role": "Breakthrough Prize & Phase 3 Translation Briefing",
+      "url": "https://breakthroughprize.org/"
+    },
+    "companiesAndLabs": [
+      "Vertex Pharmaceuticals (Zimislecel / VX-880 & VX-017)",
+      "Breakthrough Prize in Life Sciences 2026 Laureates",
+      "New England Journal of Medicine (NEJM)",
+      "U.S. Food and Drug Administration (FDA Accelerated Paths)"
+    ],
+    "companyLinks": [
+      {
+        "name": "Vertex Pharmaceuticals (Zimislecel & VX-017)",
+        "url": "https://www.vrtx.com/"
+      },
+      {
+        "name": "2026 Breakthrough Prize in Life Sciences",
+        "url": "https://breakthroughprize.org/"
+      },
+      {
+        "name": "New England Journal of Medicine (NEJM)",
+        "url": "https://www.nejm.org/"
+      },
+      {
+        "name": "U.S. FDA Accelerated Gene & Cell Therapy Paths",
+        "url": "https://www.fda.gov/"
+      }
+    ],
+    "globalPrecedents": [
+      "Vertex Zimislecel (VX-880) Pivotal Phase 3 & NEJM Phase 1/2 Insulin Independence",
+      "FDA Accelerated Regulatory Paths for Congenital OTOF Deafness Gene Therapy",
+      "2026 Breakthrough Prize (Orkin, Thein, Bennett, High & Maguire)",
+      "Single-Dose AAV / Lipid Gene Therapies Cutting Severe Familial LDL by 80–90%"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Vertex Zimislecel Phase 3 & VX-017 Pipeline",
+        "url": "https://www.vrtx.com/"
+      },
+      {
+        "name": "NEJM Zimislecel Islet Replacement Study",
+        "url": "https://www.nejm.org/"
+      },
+      {
+        "name": "FDA Accelerated Sensory & Metabolic Gene Therapy Approvals",
+        "url": "https://www.fda.gov/"
+      },
+      {
+        "name": "2026 Breakthrough Prize in Life Sciences Honors",
+        "url": "https://breakthroughprize.org/"
+      }
+    ],
+    "synergyLinks": [
+      "invivo-crispr-cures",
+      "optogenetics-sight-neural-circuits",
+      "organ-bioprinting-bionics",
+      "autoimmune-cart-treg-reset"
+    ],
+    "infographic": {
+      "headlineMetric": "Insulin Independence",
+      "headlineLabel": "Phase 3 Zimislecel Islets + OTOF Hearing",
+      "unit": "Clinical Biological Restoration Milestone Index (% Functional Independence)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2022,
+          "label": "Cadaveric Islets & Implant-Only Hearing",
+          "value": 20,
+          "display": "Scarce / Prosthetic"
+        },
+        {
+          "year": 2026,
+          "label": "Phase 3 Zimislecel + OTOF & 80–90% LDL Cures",
+          "value": 72,
+          "display": "Pivotal Curative Era"
+        },
+        {
+          "year": 2030,
+          "label": "VX-017 Hypoimmune Islets + Multi-Gene Ear Repair",
+          "value": 90,
+          "display": "No Chronic Suppress"
+        },
+        {
+          "year": 2034,
+          "label": "Routine Newborn & Autoimmune Organ Restoration",
+          "value": 98,
+          "display": "Standard One-Time Cure"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "T1D Milestone",
+          "value": "Phase 3",
+          "detail": "Zimislecel restores insulin & halts severe hypoglycemia"
+        },
+        {
+          "label": "Congenital Hearing",
+          "value": "OTOF Restored",
+          "detail": "Natural speech perception via accelerated FDA paths"
+        },
+        {
+          "label": "Familial LDL Drop",
+          "value": "80–90%",
+          "detail": "Single-dose AAV / lipid gene therapy efficacy"
+        },
+        {
+          "label": "2026 Honors",
+          "value": "5 Pioneers",
+          "detail": "Breakthrough Prize for Orkin, Thein, Bennett, High, Maguire"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "virtual-cell-spudcell-programmable-life",
+    "pillarId": "bioscience-regeneration",
+    "folderRel": "carbon/03-bioscience-regeneration/virtual-cell-spudcell-programmable-life",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": false,
+    "isDeepLab": false,
+    "isConventionBreaker": false,
+    "title": "From Virtual Cell AI to Chemically Built Life: The Billion Cell Atlas & SpudCell's 90-kb Synthetic Life Cycle",
+    "tagline": "Illumina's CellularAI (Billion Cell Atlas) and Broad's TissueFormer unlock zero-shot CRISPR cell simulation as UMN's SpudCell achieves a full 90-kbp synthetic life cycle from pure non-living chemistry.",
+    "cynicBelief": "Living cells are far too chaotic for AI to predict CRISPR perturbations in unseen cell lines, and assembling a self-reproducing, evolving cell purely from lifeless chemicals is impossible.",
+    "breakthroughCounter": "Arc Institute's Virtual Cell Challenge 2026 proved zero-shot CRISPR perturbation prediction in unseen cell lines—won by Illumina BioInsight AI Lab's CellularAI trained on the Billion Cell Atlas (>200 cell lines) alongside FlowState, Xaira X-Team, and Broad's spatial TissueFormer; in July 2026, UMN's Kate Adamala and Aaron Engelhart (Gaut et al.) unveiled SpudCell, the first chemically defined synthetic cell built from non-living parts with a 7-plasmid 90-kbp genome that feeds by liposome fusion, replicates DNA, divides via membrane-stress proteins, and undergoes Darwinian selection.",
+    "socialNormShift": "Moving bioengineering from tinkering inside messy wild microbes to simulating edits in virtual cell twins first—then compiling clean, auditable 7-plasmid payloads inside chemically defined synthetic vesicles.",
+    "humanStory": {
+      "protagonist": "Priya Deshmukh, Computational & Synthetic Bioengineer",
+      "location": "Minneapolis, Minnesota",
+      "snippet": "Running ten million virtual CRISPR edits across an unseen hepatocyte state in 40 seconds before loading a clean 90-kbp 7-plasmid chassis into microfluidic nutrient liposomes, Priya brews endotoxin-free enzymes without touching wild bacteria."
+    },
+    "quote": {
+      "text": "Creating a synthetic cell entirely from non-living parts that feeds, replicates its genome, divides, and evolves under Darwinian selection turns origin-of-life chemistry into an open engineering platform.",
+      "author": "Dr. Kate Adamala & Dr. Aaron Engelhart",
+      "role": "Synthetic Biologists, University of Minnesota (SpudCell / Gaut et al., July 2026)",
+      "url": "https://umn.edu/"
+    },
+    "companiesAndLabs": [
+      "Arc Institute (Virtual Cell Challenge 2026)",
+      "Illumina BioInsight AI Lab (CellularAI & Billion Cell Atlas)",
+      "Broad Institute (TissueFormer Spatial Multi-Omics)",
+      "University of Minnesota (SpudCell — Adamala & Engelhart)",
+      "FlowState & Xaira X-Team"
+    ],
+    "companyLinks": [
+      {
+        "name": "Arc Institute (Virtual Cell Challenge 2026)",
+        "url": "https://arcinstitute.org/"
+      },
+      {
+        "name": "Virtual Cell Challenge Benchmark Portal",
+        "url": "https://virtualcellchallenge.org/"
+      },
+      {
+        "name": "Illumina BioInsight AI Lab (CellularAI & Billion Cell Atlas)",
+        "url": "https://www.illumina.com/"
+      },
+      {
+        "name": "Broad Institute (TissueFormer Spatial Multi-Omics)",
+        "url": "https://www.broadinstitute.org/"
+      },
+      {
+        "name": "University of Minnesota (SpudCell Synthetic Cell Lab)",
+        "url": "https://umn.edu/"
+      }
+    ],
+    "globalPrecedents": [
+      "Arc Institute Virtual Cell Challenge 2026 Zero-Shot CRISPR Benchmark",
+      "Illumina Billion Cell Atlas (>200 Disease-Relevant Cell Lines)",
+      "Broad Institute TissueFormer Spatial Multi-Omics Foundation Model",
+      "SpudCell Chemically Defined 90-kbp Synthetic Cell Life Cycle (bioRxiv, July 2026)"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Arc Institute Virtual Cell Challenge 2026",
+        "url": "https://virtualcellchallenge.org/"
+      },
+      {
+        "name": "Illumina Billion Cell Atlas & CellularAI",
+        "url": "https://www.illumina.com/"
+      },
+      {
+        "name": "Broad Institute TissueFormer",
+        "url": "https://www.broadinstitute.org/"
+      },
+      {
+        "name": "University of Minnesota SpudCell (Gaut et al., July 2026)",
+        "url": "https://umn.edu/"
+      }
+    ],
+    "synergyLinks": [
+      "alphagenome2-cellstate-genomics",
+      "cell-free-on-demand-biomanufacturing",
+      "protein-atomic-nanofabrication",
+      "self-driving-labs"
+    ],
+    "infographic": {
+      "headlineMetric": "90 kbp Synthetic Cell",
+      "headlineLabel": "SpudCell Full Life Cycle + Billion Cell Atlas",
+      "unit": "Minimum Genetic Footprint for Autonomous Synthetic Life Cycle (kbp; 100% Non-Living Origin)",
+      "lowerIsBetter": true,
+      "trajectory": [
+        {
+          "year": 2016,
+          "label": "Top-Down JCVI-syn3.0 (Hollowed Living Bacteria)",
+          "value": 531,
+          "display": "531 kbp (Living Host)"
+        },
+        {
+          "year": 2026,
+          "label": "UMN SpudCell (100% Non-Living, 7 Plasmids) + CellularAI",
+          "value": 90,
+          "display": "90 kbp (Non-Living)"
+        },
+        {
+          "year": 2030,
+          "label": "AI-Compiled Therapeutic Minimal Vesicle Foundries",
+          "value": 65,
+          "display": "~65 kbp Modular"
+        },
+        {
+          "year": 2035,
+          "label": "Programmable Xenobiotic & Biosensor Micro-Cells",
+          "value": 45,
+          "display": "<50 kbp Clean Chassis"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "SpudCell Genome",
+          "value": "90 kbp / 7",
+          "detail": "Modular 7-plasmid synthetic genome from non-living parts"
+        },
+        {
+          "label": "Full Life Cycle",
+          "value": "4 Stages",
+          "detail": "Liposome feeding, DNA replication, stress-protein division, evolution"
+        },
+        {
+          "label": "Training Atlas",
+          "value": "1B+ Cells",
+          "detail": "Billion Cell Atlas across >200 disease-relevant lines"
+        },
+        {
+          "label": "2026 AI Leaders",
+          "value": "CellularAI",
+          "detail": "Won Arc Challenge alongside FlowState, Xaira & TissueFormer"
+        }
+      ]
+    }
+  }
+]

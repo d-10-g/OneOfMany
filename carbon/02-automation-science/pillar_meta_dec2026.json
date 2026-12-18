@@ -1,0 +1,418 @@
+[
+  {
+    "slug": "ai-mathematics-blizzard-2026",
+    "pillarId": "automation-science",
+    "folderRel": "carbon/02-automation-science/ai-mathematics-blizzard-2026",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": false,
+    "isDeepLab": false,
+    "isConventionBreaker": false,
+    "title": "Science 2026 Breakthrough of the Year: The AI Math Blizzard, 2026 Fields Medals & Open Formal Proofs",
+    "tagline": "Science named the AI Revolution in Mathematics its 2026 Breakthrough of the Year—uniting July 2026 ICM Philadelphia Fields Medals with an autumn AI-math blizzard audited through open Lean 4 formal verification.",
+    "cynicBelief": "Pure mathematics is too subtle and creative for AI—models only regurgitate textbook Olympiad tricks, frontier proofs take human geniuses decades, and machine-generated proofs will lock knowledge inside opaque corporate black boxes.",
+    "breakthroughCounter": "In 2026, two historic waves converged: on July 23 at ICM Philadelphia, Fields Medals honored Hong Wang (3D Kakeya, third woman ever), Yu Deng (Boltzmann/Hilbert's 6th), Jacob Tsimerman (o-minimality/André-Oort), and John Pardon (symplectic geometry/3-manifolds) alongside Shayan Oveis Gharan and Yurii Nesterov; then the autumn AI-math blizzard saw OpenAI disprove Erdős's 1946 planar unit-distance conjecture and tackle Problem #183 while Levent Alpoge announced a Nov 20 million-line Lean claim on the Riemann Hypothesis—triggering rigorous open community verification championed by Nature's 10 mathematician Tristan Buckmaster.",
+    "socialNormShift": "Mathematical authority shifts from prestige-gated PDFs and opaque model claims to open, kernel-verified Lean 4 repositories and human-comprehensible blueprints that anyone worldwide can audit on a laptop.",
+    "humanStory": {
+      "protagonist": "Meera Subramanian (Courant Institute Doctoral Researcher)",
+      "location": "New York City, USA",
+      "snippet": "Standing beside an open Lean 4 kernel and a glass chalkboard, Meera extracts human-scale conceptual blueprints from AI-discovered combinatorial counterexamples while building directly on Hong Wang's 3D Kakeya and Yu Deng's kinetic-limit theorems."
+    },
+    "quote": {
+      "text": "A proof is not an oracle output you take on trust from a lab server—mathematics advances when every axiom is transparent, every step checks cleanly in an open kernel, and human minds can still see why the theorem is true.",
+      "author": "Tristan Buckmaster (Community Open-Science Ethos)",
+      "role": "Mathematician, NYU Courant & Nature's 10 (2026)",
+      "url": "https://www.nature.com/"
+    },
+    "companiesAndLabs": [
+      "International Mathematical Union (ICM 2026 Philadelphia Laureates)",
+      "NYU Courant Institute (Hong Wang & Tristan Buckmaster)",
+      "University of Chicago, University of Toronto & Stony Brook University",
+      "OpenAI Mathematical Reasoning Research",
+      "Anthropic Formal Verification Research (Levent Alpoge)",
+      "Lean 4 & Mathlib Open Verification Community"
+    ],
+    "companyLinks": [
+      {
+        "name": "International Mathematical Union (ICM 2026 Philadelphia Laureates)",
+        "url": "https://www.mathunion.org/"
+      },
+      {
+        "name": "Science Magazine — 2026 Breakthrough of the Year",
+        "url": "https://www.science.org/"
+      },
+      {
+        "name": "Nature's 10 2026 — Open Mathematical Verification",
+        "url": "https://www.nature.com/"
+      },
+      {
+        "name": "Lean 4 & Mathlib Open Verification Community",
+        "url": "https://lean-lang.org/"
+      },
+      {
+        "name": "Clay Mathematics Institute (Millennium Rigor Standards)",
+        "url": "https://www.claymath.org/"
+      }
+    ],
+    "globalPrecedents": [
+      "Science Magazine 2026 Breakthrough of the Year: The AI Revolution in Mathematics (Dec 2026)",
+      "July 23, 2026 ICM Philadelphia Fields Medals (Wang, Deng, Tsimerman, Pardon), Abacus Medal (Oveis Gharan) & Gauss Prize (Nesterov)",
+      "Autumn 2026 Erdős 1946 Disproof, Problem #183 & Nov 20 Million-Line Lean Riemann Hypothesis Audit",
+      "Nature's 10 2026 Open-Science & Human-Comprehensible Formal Verification Standard"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Science Magazine 2026 Breakthrough of the Year (Dec 2026)",
+        "url": "https://www.science.org/"
+      },
+      {
+        "name": "July 23, 2026 ICM Philadelphia IMU Citations",
+        "url": "https://www.mathunion.org/"
+      },
+      {
+        "name": "Lean 4 Open Formalization & Axiom Audit Standards",
+        "url": "https://lean-lang.org/"
+      },
+      {
+        "name": "Nature's 10 2026 & Open Mathematics Coverage",
+        "url": "https://www.nature.com/"
+      }
+    ],
+    "synergyLinks": [
+      "ai-formal-mathematics",
+      "kakeya-hilbert-sixth-proofs",
+      "geometric-langlands-unification",
+      "open-science-diamond-publishing"
+    ],
+    "infographic": {
+      "headlineMetric": "2026 Science BOTY",
+      "headlineLabel": "AI Math Revolution + 4 ICM Fields Medals",
+      "unit": "Verified Formal & Open Research Milestones per Year (Index)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2024,
+          "label": "Silver-Medal Olympiad AI & Early Lean Blueprints",
+          "value": 25,
+          "display": "Olympiad & Carleson Blueprints"
+        },
+        {
+          "year": 2026,
+          "label": "ICM Philadelphia 4 Fields Medals + Autumn AI Math Blizzard",
+          "value": 100,
+          "display": "2026 Science BOTY"
+        },
+        {
+          "year": 2028,
+          "label": "Automated Open Axiom Linters & Human-Readable Blueprints",
+          "value": 260,
+          "display": "Open Kernel Standard"
+        },
+        {
+          "year": 2031,
+          "label": "Global Human-AI Commons Across PDEs, Geometry & Number Theory",
+          "value": 500,
+          "display": "500+ Formalized Frontiers"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "ICM 2026 Fields Medals",
+          "value": "4 Laureates",
+          "detail": "Wang (3rd woman ever), Deng, Tsimerman & Pardon on July 23, 2026"
+        },
+        {
+          "label": "IMU Abacus & Gauss",
+          "value": "2 Honors",
+          "detail": "Shayan Oveis Gharan (Abacus) & Yurii Nesterov (Gauss)"
+        },
+        {
+          "label": "Autumn 2026 AI Blizzard",
+          "value": "Erdős + RH",
+          "detail": "1946 Erdős disproof & Nov 20 audited million-line Lean RH claim"
+        },
+        {
+          "label": "Verification Standard",
+          "value": "Open Lean 4",
+          "detail": "Tristan Buckmaster (Nature's 10) championing transparent comprehension"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "besiii-glueball-pure-force-matter",
+    "pillarId": "automation-science",
+    "folderRel": "carbon/02-automation-science/besiii-glueball-pure-force-matter",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": false,
+    "isDeepLab": true,
+    "isConventionBreaker": false,
+    "title": "Pure Force Made Solid: BESIII's 2026 Confirmation of the X(2370) Glueball",
+    "tagline": "Analyzing 10 billion J/psi decays at BEPCII, BESIII measured X(2370)'s J^PC = 0^-+ spin-parity and flavor-singlet symmetry—delivering the strongest proof in 50 years of matter built purely from force-carrying gluons.",
+    "cynicBelief": "Glueballs—exotic particles made purely of strong-force gluons with zero valence quarks—were predicted in the 1970s and hunted for fifty years without a decisive signature. Maybe pure force can never stand alone as solid matter.",
+    "breakthroughCounter": "Honored as Runner-Up for Science's 2026 Breakthrough of the Year and placing Yanping Huang (with Shan Jin and the BESIII Collaboration at IHEP Beijing) on Nature's 10 2026, BESIII analyzed 10 billion J/psi radiative decays, pinned down X(2370)'s spin-parity as J^PC = 0^-+, and mapped its flavor-singlet decay symmetry—presenting at ICHEP Natal (August 2026) the strongest experimental confirmation in 50 years that the lightest pseudoscalar glueball dominates X(2370).",
+    "socialNormShift": "Ultra-high-luminosity precision charm factories in Beijing collaborating seamlessly with 500+ global physicists and unveiling results in Brazil prove basic physics advances through shared precision, not just raw collider energy.",
+    "humanStory": {
+      "protagonist": "Lin Wei (IHEP Doctoral Researcher) & Yanping Huang's BESIII Team",
+      "location": "Beijing, China & Natal, Brazil",
+      "snippet": "Calibrating superconducting drift chambers at BEPCII while video-linking with physics students in Natal, Lin Wei tracks how ten billion J/psi decays isolated a 2.37-GeV resonance woven purely from self-interacting gluons."
+    },
+    "quote": {
+      "text": "After fifty years of searching, seeing a bound state built predominantly from pure gluons snap into sharp quantum focus inside ten billion collisions confirms one of QCD's boldest predictions: the force carrier itself becomes solid matter.",
+      "author": "BESIII Strong-Force Milestone Perspective",
+      "role": "Celebrating Yanping Huang, Shan Jin & the BESIII Collaboration (IHEP Beijing)",
+      "url": "https://english.ihep.cas.cn/"
+    },
+    "companiesAndLabs": [
+      "BESIII Collaboration (500+ Physicists Worldwide)",
+      "Institute of High Energy Physics (IHEP Beijing) & BEPCII Collider",
+      "Yanping Huang & Shan Jin Hadron Spectroscopy Leadership",
+      "CERN LHCb & Global Lattice-QCD Consortia"
+    ],
+    "companyLinks": [
+      {
+        "name": "Institute of High Energy Physics (IHEP Beijing) & BEPCII",
+        "url": "https://english.ihep.cas.cn/"
+      },
+      {
+        "name": "Nature's 10 2026 — Yanping Huang & Glueball Discovery",
+        "url": "https://www.nature.com/"
+      },
+      {
+        "name": "Physics World — BESIII X(2370) Glueball Coverage",
+        "url": "https://physicsworld.com/"
+      },
+      {
+        "name": "CERN — Exotic Hadrons & Quantum Chromodynamics",
+        "url": "https://home.cern/"
+      }
+    ],
+    "globalPrecedents": [
+      "ICHEP August 2026 Presentation (Natal, Brazil) Confirming X(2370) Flavor-Singlet Symmetry",
+      "Science 2026 Breakthrough of the Year Runner-Up (December 2026)",
+      "Nature's 10 2026 Recognition for Yanping Huang (BESIII / IHEP Beijing)",
+      "10 Billion J/psi Radiative Decay Dataset at BEPCII"
+    ],
+    "precedentLinks": [
+      {
+        "name": "IHEP Beijing 10B J/psi & BESIII Experimental Archive",
+        "url": "https://english.ihep.cas.cn/"
+      },
+      {
+        "name": "Nature's 10 2026 Citation (Yanping Huang)",
+        "url": "https://www.nature.com/"
+      },
+      {
+        "name": "Physics World Strong-Force Analysis",
+        "url": "https://physicsworld.com/"
+      },
+      {
+        "name": "CERN Complementary Exotic-Hadron Benchmarking",
+        "url": "https://home.cern/"
+      }
+    ],
+    "synergyLinks": [
+      "chain-theory-quantum-constants",
+      "thorium-229-nuclear-clocks",
+      "icecube-neutrino-multimessenger",
+      "quantum-logical-simulation"
+    ],
+    "infographic": {
+      "headlineMetric": "10B J/ψ Events",
+      "headlineLabel": "Lightest 0⁻⁺ Pure-Gluon State Confirmed",
+      "unit": "J/ψ Radiative Decay Events Analyzed at BEPCII (Billions)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2009,
+          "label": "BESIII Commissioning & Initial 225M J/ψ Run",
+          "value": 0.225,
+          "display": "0.225B J/ψ"
+        },
+        {
+          "year": 2019,
+          "label": "10 Billion J/ψ Sample Collected at BEPCII",
+          "value": 10.0,
+          "display": "10B Events"
+        },
+        {
+          "year": 2024,
+          "label": "X(2370) Spin-Parity J^PC = 0^-+ Measured",
+          "value": 10.0,
+          "display": "0⁻⁺ Spin-Parity"
+        },
+        {
+          "year": 2026,
+          "label": "ICHEP Natal Flavor-Singlet Proof & Science Runner-Up",
+          "value": 10.0,
+          "display": "Glueball Confirmed"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Collider Dataset",
+          "value": "10B J/ψ",
+          "detail": "World-record radiative charmonium sample at BEPCII"
+        },
+        {
+          "label": "Spin-Parity",
+          "value": "J^PC = 0⁻⁺",
+          "detail": "Matches lightest pseudoscalar QCD glueball channel"
+        },
+        {
+          "label": "Key Decay Signature",
+          "value": "Flavor-Singlet",
+          "detail": "Quark-blind coupling unveiled at ICHEP Aug 2026 (Natal)"
+        },
+        {
+          "label": "Global Recognition",
+          "value": "Science Runner-Up",
+          "detail": "Plus Nature's 10 2026 honor for Yanping Huang"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "magic-state-cultivation-physical-ai",
+    "pillarId": "automation-science",
+    "folderRel": "carbon/02-automation-science/magic-state-cultivation-physical-ai",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": false,
+    "isDeepLab": false,
+    "isConventionBreaker": false,
+    "title": "99.99% Fault-Tolerant Magic States & Factory Humanoids: Late-2026 Quantum + Physical AI Convergence",
+    "tagline": "Magic state cultivation past 99.99% fidelity on Willow, DeepMind's Co-Scientist, and production electric Atlas humanoids on Hyundai's Metaplant lines fuse fault-tolerant quantum compute with real-world physical AI.",
+    "cynicBelief": "Quantum computers need millions of noisy qubits before doing anything useful, AI science copilots just summarize old PDFs, and humanoid robots are clumsy viral stunts that will never survive a real factory shift.",
+    "breakthroughCounter": "Late 2026 delivered a triple convergence: Google Quantum AI's magic state cultivation on Willow topped 99.99% fidelity—slashing fault-tolerant qubit overhead—alongside Caltech's scaled neutral-atom optical-tweezer arrays and Microsoft's Majorana progress; Google DeepMind's multi-agent Co-Scientist compressed experimental design from months to days; and Physical AI entered mass production as Boston Dynamics' electric Atlas began working Hyundai's Metaplant lines alongside open interfaces like Anthropic's Model Hardware Standard.",
+    "socialNormShift": "Robotics pivots from teleoperated viral stunts to ergonomic industrial relief, while open hardware standards connect multi-agent AI and quantum-guided discovery directly to modular regional wet labs.",
+    "humanStory": {
+      "protagonist": "Mateo Delgado (Assembly Engineer) & Dr. Sofia Delgado (Materials Chemist)",
+      "location": "Savannah, Georgia, USA",
+      "snippet": "While electric Atlas humanoids handle heavy overhead harness assembly on Mateo's automotive line, Sofia runs overnight catalyst syntheses orchestrated by a multi-agent Co-Scientist and verified via >99.99%-fidelity quantum simulations."
+    },
+    "quote": {
+      "text": "Getting magic state fidelity past 99.99% without giant distillation factories changes the entire engineering math of fault-tolerant quantum computing—bringing real molecular and materials simulation dramatically closer to everyday lab reality.",
+      "author": "Fault-Tolerant Quantum + Physical AI Convergence Perspective",
+      "role": "Late-2026 Quantum Error Correction & Embodied Discovery Synthesis",
+      "url": "https://quantumai.google/"
+    },
+    "companiesAndLabs": [
+      "Google Quantum AI (Willow & >99.99% Magic State Cultivation)",
+      "Caltech (Scaled Neutral-Atom Optical-Tweezer Arrays)",
+      "Microsoft Quantum (Majorana Topological Qubit Roadmap)",
+      "Google DeepMind (Multi-Agent Co-Scientist)",
+      "Boston Dynamics & Hyundai Metaplant (Production Electric Atlas)",
+      "Open Hardware Interfaces (Anthropic Model Hardware Standard)"
+    ],
+    "companyLinks": [
+      {
+        "name": "Google Quantum AI (Willow & Magic State Cultivation)",
+        "url": "https://quantumai.google/"
+      },
+      {
+        "name": "Caltech Neutral-Atom Optical-Tweezer Arrays",
+        "url": "https://www.caltech.edu/"
+      },
+      {
+        "name": "Google Research & DeepMind Co-Scientist",
+        "url": "https://research.google/"
+      },
+      {
+        "name": "Boston Dynamics — Production Electric Atlas",
+        "url": "https://bostondynamics.com/"
+      }
+    ],
+    "globalPrecedents": [
+      "Google Quantum AI Willow Magic State Cultivation Surpassing 99.99% Fidelity",
+      "Caltech Large-Scale Reconfigurable Optical-Tweezer Neutral-Atom Arrays",
+      "Google DeepMind Multi-Agent Co-Scientist Literature-to-Protocol Compression",
+      "Boston Dynamics Production Electric Atlas Live Deployment at Hyundai Metaplant"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Google Quantum AI Fault-Tolerant Architecture Milestones",
+        "url": "https://quantumai.google/"
+      },
+      {
+        "name": "Caltech Quantum Optical-Tweezer Research",
+        "url": "https://www.caltech.edu/"
+      },
+      {
+        "name": "Google Research Multi-Agent Co-Scientist",
+        "url": "https://research.google/"
+      },
+      {
+        "name": "Boston Dynamics Electric Atlas Factory Deployment",
+        "url": "https://bostondynamics.com/"
+      }
+    ],
+    "synergyLinks": [
+      "quantum-logical-simulation",
+      "general-purpose-humanoids",
+      "self-driving-labs",
+      "world-model-tactile-robotics"
+    ],
+    "infographic": {
+      "headlineMetric": ">99.99% Fidelity",
+      "headlineLabel": "Magic State Cultivation + Live Factory Atlas",
+      "unit": "Fault-Tolerant Magic State Fidelity (%)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2022,
+          "label": "High-Overhead Multi-Round Distillation Concept",
+          "value": 99.0,
+          "display": "~99.0% (Heavy Overhead)"
+        },
+        {
+          "year": 2024,
+          "label": "Willow Below-Threshold Surface Code Milestone",
+          "value": 99.85,
+          "display": "99.85% Below Threshold"
+        },
+        {
+          "year": 2026,
+          "label": "Willow Magic State Cultivation + Live Metaplant Atlas",
+          "value": 99.99,
+          "display": ">99.99% Fidelity"
+        },
+        {
+          "year": 2030,
+          "label": "Routine Quantum-Guided Co-Scientist & Factory Loop",
+          "value": 99.9999,
+          "display": "10⁻⁶ Fault-Tolerant Loop"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Magic State Fidelity",
+          "value": ">99.99%",
+          "detail": "Cultivated on Google Quantum AI's Willow architecture"
+        },
+        {
+          "label": "Hardware Diversity",
+          "value": "3 Modalities",
+          "detail": "Superconducting Willow, Caltech tweezers & Majorana roadmap"
+        },
+        {
+          "label": "Co-Scientist Speedup",
+          "value": "Months → Days",
+          "detail": "Multi-agent hypothesis generation & experimental synthesis"
+        },
+        {
+          "label": "Live Factory Physical AI",
+          "value": "Electric Atlas",
+          "detail": "Production deployment at Hyundai Metaplant + open lab standards"
+        }
+      ]
+    }
+  }
+]

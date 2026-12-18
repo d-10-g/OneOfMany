@@ -1,0 +1,290 @@
+[
+  {
+    "slug": "global-south-solar-leapfrog",
+    "pillarId": "abundant-energy",
+    "folderRel": "carbon/01-abundant-energy/global-south-solar-leapfrog",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": true,
+    "isDeepLab": false,
+    "isConventionBreaker": true,
+    "title": "The Global South Solar & EV Leapfrog: Pakistan's Rooftop Tsunami, Africa's Mini-Grids & China's CO₂ Peak",
+    "tagline": "Sub-10¢/W solar modules and mobile DPI rails let developing nations skip centralized fossil grids just like they skipped landlines—pushing global renewables above 33.8% past coal.",
+    "cynicBelief": "Decarbonization is a rich-country luxury. Developing economies will have to build decades of centralized coal plants and fossil transmission corridors before they can ever afford solar power or electric mobility.",
+    "breakthroughCounter": "Plunging PV module prices ignited a bottom-up rooftop and agricultural tubewell solar wave across Pakistan (escaping fossil circular debt), gigawatt-scale Pay-As-You-Go solar mini-grids across sub-Saharan Africa (via M-Pesa), and double-digit solar shares in India (via UPI). Meanwhile, China's cleantech and EV manufacturing surge brought national CO₂ emissions to a 2026 structural peak pivot, Ember data confirms global renewables (>33.8%) surpassed coal (33.0%), and RMI finds 73% of Global South demand sits in the cleantech cost sweet spot.",
+    "socialNormShift": "Replaces multi-decade centralized fossil utility monopolies with citizen-first distributed rooftops, mobile-money mini-grids, and fair-tariff community solar shields—proving clean power is the fastest, cheapest escape from energy poverty.",
+    "humanStory": {
+      "protagonist": "Zainab Tariq, Textile Workshop Owner & Mother",
+      "location": "Faisalabad, Pakistan",
+      "snippet": "In 43°C June heat, Zainab's twelve sewing machines hum smoothly under a 16 kW rooftop solar-plus-sodium array that paid for itself in under two years—replacing roaring diesel generators and grid circular-debt tariffs while sister mini-grids across Kenya settle kilowatts instantly via M-Pesa."
+    },
+    "quote": {
+      "text": "Developing countries are no longer waiting for expensive, centralized fossil grids to be built—they are leapfrogging straight to cheap solar, batteries, and electric mobility faster relative to income than industrialized nations ever did.",
+      "author": "Kingsmill Bond & RMI Cleantech Research Team",
+      "role": "Energy Strategists, RMI (Powering Up the Global South)",
+      "url": "https://rmi.org/"
+    },
+    "companiesAndLabs": [
+      "Ember (Global Electricity Review)",
+      "RMI (Rocky Mountain Institute)",
+      "Renewables First (Pakistan)",
+      "International Energy Agency (IEA)",
+      "IRENA (International Renewable Energy Agency)",
+      "NPCI UPI & Safaricom M-Pesa PAYG Rails"
+    ],
+    "companyLinks": [
+      {
+        "name": "Ember (Global Electricity Review)",
+        "url": "https://ember-energy.org/"
+      },
+      {
+        "name": "RMI (Rocky Mountain Institute)",
+        "url": "https://rmi.org/"
+      },
+      {
+        "name": "Renewables First (Pakistan)",
+        "url": "https://renewablesfirst.org/"
+      },
+      {
+        "name": "International Energy Agency (IEA)",
+        "url": "https://www.iea.org/"
+      },
+      {
+        "name": "IRENA (International Renewable Energy Agency)",
+        "url": "https://www.irena.org/"
+      }
+    ],
+    "globalPrecedents": [
+      "Ember 2026 Global Crossover: Renewables (33.8%) Surpass Coal (33.0%)",
+      "Pakistan Tens-of-GW Bottom-Up Rooftop & Tubewell Solar Wave",
+      "Sub-Saharan Africa PAYG Solar Mini-Grids & M-Pesa Settlement",
+      "India UPI Digital Public Infrastructure + Double-Digit Solar Demand Share"
+    ],
+    "precedentLinks": [
+      {
+        "name": "Ember 2026 Global Crossover: Renewables (33.8%) Surpass Coal (33.0%)",
+        "url": "https://ember-energy.org/"
+      },
+      {
+        "name": "Pakistan Tens-of-GW Bottom-Up Rooftop & Tubewell Solar Wave",
+        "url": "https://renewablesfirst.org/"
+      },
+      {
+        "name": "Sub-Saharan Africa PAYG Solar Mini-Grids & M-Pesa Settlement",
+        "url": "https://www.irena.org/"
+      },
+      {
+        "name": "RMI Powering Up the Global South Cleantech Leapfrog Analysis",
+        "url": "https://rmi.org/"
+      }
+    ],
+    "synergyLinks": [
+      "perovskite-tandem-solar",
+      "public-digital-payment-rails",
+      "global-dpi-public-ai-commons",
+      "community-solar-gardens-bill-shields"
+    ],
+    "infographic": {
+      "headlineMetric": "33%+ Global Renewables",
+      "headlineLabel": "Renewables Surpass Coal + Global South Leapfrog",
+      "unit": "Global Renewable Electricity Share (%)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2022,
+          "label": "Pre-Leapfrog Fossil Grid Baseline",
+          "value": 29,
+          "display": "29.4%"
+        },
+        {
+          "year": 2026,
+          "label": "Ember Crossover (>33.8% vs 33.0% Coal) & China CO₂ Pivot",
+          "value": 34,
+          "display": "33.8%+"
+        },
+        {
+          "year": 2030,
+          "label": "Global South Rooftop + Mini-Grid + EV Surge",
+          "value": 52,
+          "display": "~52%"
+        },
+        {
+          "year": 2035,
+          "label": "Clean-From-Watt-One Emerging Grid Majority",
+          "value": 68,
+          "display": "68%+"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Global Grid Crossover",
+          "value": "33.8% vs 33.0%",
+          "detail": "Renewables surpass coal globally as solar grows ~30%/yr"
+        },
+        {
+          "label": "RMI Sweet Spot",
+          "value": "73% Demand",
+          "detail": "Global South demand where clean tech beats fossil imports"
+        },
+        {
+          "label": "Pakistan Payback",
+          "value": "<24 Months",
+          "detail": "Sub-$0.10/W PV beats grid circular-debt & diesel costs"
+        },
+        {
+          "label": "DPI Payment Friction",
+          "value": "Near-Zero Fee",
+          "detail": "M-Pesa & UPI make micro-kWh mini-grids bankable"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "plasma-turbulence-zero-loss-solar",
+    "pillarId": "abundant-energy",
+    "folderRel": "carbon/01-abundant-energy/plasma-turbulence-zero-loss-solar",
+    "v1Slug": null,
+    "v1TrackId": null,
+    "isNewInCarbon": true,
+    "isDec2026": true,
+    "isUrgentSocial": false,
+    "isDeepLab": false,
+    "isConventionBreaker": false,
+    "title": "Cracking the 44-Year Plasma Mystery & Zero-Loss Solar: EPFL Turbulence Thresholds, Bismuth Sulfide & 200 GW Storage",
+    "tagline": "EPFL cracks the 1982 tokamak turbulence threshold as NIF hits 4.13× target gain, Oxford's bismuth sulfide cuts solar charge loss ~75%, and global storage surges toward 209 GW.",
+    "cynicBelief": "Fusion reactors are flying blind in unsolvable plasma turbulence, solar cells face rigid recombination walls, and batteries remain tiny lithium toys unable to back up real grids.",
+    "breakthroughCounter": "In late 2026, EPFL's Swiss Plasma Center solved the 44-year-old L-to-H confinement mystery—proving from first principles how self-generated zonal flows choke edge turbulence (predicting ~26 MW for SPARC and ~43 MW for ITER). Simultaneously, NIF achieved 8.6 MJ yield from 2.08 MJ laser input (4.13× target gain) alongside the IAEA Nov 2026 World Fusion Outlook; Oxford's Oct 2026 Nature discovery showed bismuth sulfide cuts room-temp recombination ~75% via an electronic waiting room; and BNEF projects 188 GW → 209 GW global storage additions led by CATL Naxtra sodium-ion, QuantumScape solid-state, and Form Energy iron-air.",
+    "socialNormShift": "Replaces multi-decade scientific pessimism about unpredictable fusion plasmas, rare-metal solar limits, and single-chemistry battery supply chains with open predictive physics and abundant earth-mineral grid resilience.",
+    "humanStory": {
+      "protagonist": "Dr. Nadia Benali, Fusion Control Physicist",
+      "location": "Lausanne, Switzerland",
+      "snippet": "Watching a high-field test plasma snap smoothly into H-mode on the first pulse using EPFL's new sheared-flow equations, Nadia links predictive fusion physics with Oxford's non-toxic bismuth sulfide solar films and 100-hour iron-air grid parks."
+    },
+    "quote": {
+      "text": "By explaining how edge turbulence spontaneously generates the sheared flows that suppress it, we can finally predict the L-to-H transition threshold from first principles—replacing forty-four years of empirical guesswork with physics.",
+      "author": "EPFL Swiss Plasma Center (Brenno De Lucca & Team)",
+      "role": "Fusion Plasma Physics Researchers, Physical Review Letters (2026)",
+      "url": "https://www.epfl.ch/"
+    },
+    "companiesAndLabs": [
+      "EPFL Swiss Plasma Center (SPC)",
+      "LLNL National Ignition Facility (NIF)",
+      "International Atomic Energy Agency (IAEA)",
+      "University of Oxford (Herz & Filip Labs)",
+      "CATL (Naxtra Sodium-Ion) & QuantumScape",
+      "Form Energy (100-Hr Iron-Air) & BloombergNEF"
+    ],
+    "companyLinks": [
+      {
+        "name": "EPFL Swiss Plasma Center (SPC)",
+        "url": "https://www.epfl.ch/"
+      },
+      {
+        "name": "LLNL National Ignition Facility (NIF)",
+        "url": "https://lasers.llnl.gov/"
+      },
+      {
+        "name": "International Atomic Energy Agency (IAEA)",
+        "url": "https://www.iaea.org/"
+      },
+      {
+        "name": "University of Oxford (Physics)",
+        "url": "https://www.ox.ac.uk/"
+      },
+      {
+        "name": "QuantumScape",
+        "url": "https://www.quantumscape.com/"
+      },
+      {
+        "name": "Form Energy",
+        "url": "https://formenergy.com/"
+      }
+    ],
+    "globalPrecedents": [
+      "EPFL Dec 2026 First-Principles L-to-H Plasma Turbulence Threshold",
+      "LLNL NIF 8.6 MJ Fusion Ignition (4.13× Target Gain) & IAEA Nov 2026 Outlook",
+      "Oxford Oct 2026 Nature Pseudo-Direct Bismuth Sulfide Solar Discovery",
+      "BNEF 209 GW Multi-Chemistry Storage Surge (CATL Naxtra / QuantumScape / Form)"
+    ],
+    "precedentLinks": [
+      {
+        "name": "EPFL Dec 2026 First-Principles L-to-H Plasma Turbulence Threshold",
+        "url": "https://www.epfl.ch/"
+      },
+      {
+        "name": "LLNL NIF 8.6 MJ Fusion Ignition (4.13× Target Gain)",
+        "url": "https://lasers.llnl.gov/"
+      },
+      {
+        "name": "IAEA November 2026 World Fusion Outlook",
+        "url": "https://www.iaea.org/"
+      },
+      {
+        "name": "Oxford Oct 2026 Nature Pseudo-Direct Bismuth Sulfide Discovery",
+        "url": "https://www.ox.ac.uk/"
+      }
+    ],
+    "synergyLinks": [
+      "fusion-power",
+      "perovskite-tandem-solar",
+      "iron-sodium-storage",
+      "solid-state-low-pressure-cells"
+    ],
+    "infographic": {
+      "headlineMetric": "4.13× NIF Target Gain",
+      "headlineLabel": "EPFL Dec 2026 Plasma Unlock & 209 GW Storage",
+      "unit": "Annual Global Stationary Battery Additions (GW/yr)",
+      "lowerIsBetter": false,
+      "trajectory": [
+        {
+          "year": 2024,
+          "label": "Lithium-Dominated Early Grid BESS",
+          "value": 74,
+          "display": "~74 GW"
+        },
+        {
+          "year": 2026,
+          "label": "BNEF Inflection + EPFL Plasma & Oxford Bi₂S₃ Unlocks",
+          "value": 188,
+          "display": "188 GW (535 GWh)"
+        },
+        {
+          "year": 2027,
+          "label": "CATL Naxtra, QuantumScape & Form Iron-Air Scale-Up",
+          "value": 209,
+          "display": "209 GW (638 GWh)"
+        },
+        {
+          "year": 2032,
+          "label": "Multi-Day Storage + First Predictive Fusion Grid Pilots",
+          "value": 450,
+          "display": "450+ GW/yr"
+        }
+      ],
+      "kpis": [
+        {
+          "label": "EPFL Plasma Unlock",
+          "value": "44-Yr Mystery",
+          "detail": "First-principles L-to-H thresholds: ~26 MW SPARC / ~43 MW ITER"
+        },
+        {
+          "label": "NIF Ignition Record",
+          "value": "8.6 MJ (4.13×)",
+          "detail": "4.13× target gain from 2.08 MJ UV laser input"
+        },
+        {
+          "label": "Oxford Bi₂S₃ Solar",
+          "value": "-75% Charge Loss",
+          "detail": "Electronic waiting room mapped via ultrafast THz probes"
+        },
+        {
+          "label": "BNEF 2027 Storage",
+          "value": "209 GW / 638 GWh",
+          "detail": "+11% surge led by Na-ion, solid-state & 100-hr iron-air"
+        }
+      ]
+    }
+  }
+]

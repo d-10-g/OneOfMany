@@ -67,7 +67,13 @@
   .global-card,
   .detail-hero-card,
   .markdown-pane,
-  .hope-dialog {
+  .hope-dialog,
+  .dispatch-strip,
+  .worry-pill-btn,
+  .worry-prescription-card,
+  .worry-rx-card,
+  .postcard-studio-shell,
+  .toast-item {
     border: 1px solid CanvasText;
   }
   .pillar-chip.active,
@@ -76,7 +82,8 @@
   .sub-tab.active,
   .mode-tab.active,
   .preset-btn.active,
-  .synergy-recipe-btn.active {
+  .synergy-recipe-btn.active,
+  .worry-pill-btn.active {
     outline: 2px solid Highlight;
   }
 }
@@ -623,6 +630,11 @@ button, a, summary, input[type="range"] {
 .mini-lab {
   background: var(--accent-violet-soft);
   color: var(--accent-violet);
+}
+
+.mini-dec2026 {
+  background: linear-gradient(135deg, var(--accent-amber-soft), var(--accent-rose-soft));
+  color: var(--accent-rose);
 }
 
 .sidebar-footer {
@@ -2782,5 +2794,500 @@ a.myth-proof-pill:hover {
   }
   .hope-dialog-actions .hero-btn {
     width: 100%;
+  }
+}
+
+/* ==================== DEC 2026 SCROLL PROGRESS, DISPATCH, WORRY MATCHER & POSTCARD STUDIO ==================== */
+.scroll-progress-bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--accent-emerald), var(--accent-amber), var(--accent-sky));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-progress-bar {
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll();
+    }
+  }
+}
+
+/* Dec 2026 Acceleration Dispatch Strip */
+.dispatch-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.52rem 0.85rem;
+  margin-bottom: 1.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.dispatch-label-col {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-shrink: 0;
+  padding-right: 0.65rem;
+  border-right: 1px solid var(--border-subtle);
+}
+
+.dispatch-title {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-emerald);
+  white-space: nowrap;
+}
+
+.dispatch-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dispatch-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.dispatch-track {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes dispatch-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .dispatch-viewport {
+    overflow: hidden;
+  }
+  .dispatch-track {
+    animation: dispatch-marquee 48s linear infinite;
+  }
+  .dispatch-strip:hover .dispatch-track,
+  .dispatch-strip:focus-within .dispatch-track,
+  .dispatch-track.paused {
+    animation-play-state: paused;
+  }
+}
+
+.dispatch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.dispatch-pill:hover {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+}
+
+.dispatch-pill-date {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.dispatch-pause-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dispatch-pause-btn:hover {
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+/* Worry Matcher ("What Keeps You Up at Night?") */
+.worry-matcher-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 1.15rem;
+  align-items: stretch;
+}
+
+.worry-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.worry-pill-btn {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+}
+
+.worry-pill-btn:hover {
+  border-color: var(--accent-emerald);
+  transform: translateX(2px);
+}
+
+.worry-pill-btn.active {
+  background: var(--bg-soft-tint);
+  border-color: var(--accent-emerald);
+  box-shadow: var(--shadow-sm);
+}
+
+.worry-pill-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.worry-pill-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.worry-prescription-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.worry-rx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.worry-rx-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 0.2rem 0 0.35rem;
+  line-height: 1.25;
+}
+
+.worry-rx-reassurance {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.worry-rx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.worry-rx-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.worry-rx-role {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--accent-emerald);
+}
+
+.worry-rx-card-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+  line-height: 1.28;
+}
+
+.worry-rx-card-desc {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.worry-rx-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Future Postcard Studio (1200x630 Share Canvas) */
+.postcard-studio-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+  align-items: center;
+}
+
+.postcard-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.postcard-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.postcard-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.postcard-select {
+  width: 100%;
+  padding: 0.58rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.postcard-quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.postcard-pick-chip {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.62rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.postcard-pick-chip.active,
+.postcard-pick-chip:hover {
+  border-color: var(--accent-emerald);
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+}
+
+.postcard-theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.postcard-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.postcard-preview-frame {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#postcard-canvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  border-radius: 10px;
+  display: block;
+  box-shadow: var(--shadow-md);
+}
+
+/* Detail & Hope Modal Share Helpers */
+.detail-share-pill {
+  background: var(--bg-elevated);
+}
+
+.hope-share-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.hope-inline-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-emerald);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-emerald-soft);
+}
+
+/* Accessible Top-Layer Toast Notifications (modern-web-guidance compliant) */
+.toast-region {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 4.4rem;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: min(380px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast-item[popover="manual"] {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  pointer-events: auto;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--accent-emerald);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.4;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s, overlay 0.2s;
+  transition-behavior: allow-discrete;
+}
+
+.toast-item[popover="manual"]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .toast-item[popover="manual"]:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-item[popover="manual"] {
+    transition: none;
+    transform: none;
+  }
+}
+
+.toast-close-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  width: 1.6rem;
+  height: 1.6rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .worry-matcher-shell,
+  .postcard-studio-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .worry-rx-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dispatch-strip {
+    padding: 0.45rem 0.6rem;
+    gap: 0.5rem;
+  }
+  .hope-share-group {
+    width: 100%;
+    justify-content: space-between;
   }
 }
